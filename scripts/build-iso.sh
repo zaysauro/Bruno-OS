@@ -40,10 +40,21 @@ ksflatten -c "$KS_DIR/bruno-os-live.ks" -o "$KS_DIR/bruno-os-live.flat.ks"
 ksvalidator -v "F$FEDORA" "$KS_DIR/bruno-os-live.flat.ks"
 
 # 2. Live image.
+# Boot menu: show the BRUNO OS version ("Start BRUNO OS 0.1"), not the
+# Fedora release lorax would use. Patched copy of the stock templates.
+TPL="$OUT/lorax-templates"
+rm -rf "$TPL"
+cp -a /usr/share/lorax/templates.d/99-generic "$TPL"
+sed -i "s/replace @VERSION@ '\${product.version}'/replace @VERSION@ '$VERSION'/" \
+  "$TPL/live/x86.tmpl" "$TPL/live/efi.tmpl"
+grep -q "replace @VERSION@ '$VERSION'" "$TPL/live/x86.tmpl"
+grep -q "replace @VERSION@ '$VERSION'" "$TPL/live/efi.tmpl"
+
 livemedia-creator \
   --make-iso --no-virt \
   --ks "$KS_DIR/bruno-os-live.flat.ks" \
   --project "BRUNO OS" --releasever "$FEDORA" \
+  --lorax-templates "$TPL" \
   --volid "BRUNO-OS-${VERSION/./_}" \
   --iso-name "$ISO_NAME" \
   --dracut-conf distribution/iso/dracut-live.conf \
