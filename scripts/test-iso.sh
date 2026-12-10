@@ -12,7 +12,7 @@ OUT="$ROOT/out/test/$FIRMWARE"
 rm -rf "$OUT" && mkdir -p "$OUT/shots"
 test -f "$ISO" || { echo "ISO not found: $ISO" >&2; exit 1; }
 
-accel=(-accel "tcg,thread=multi" -cpu max)
+accel=(-accel "tcg,thread=multi" -cpu Nehalem-v2)
 [ -w /dev/kvm ] && accel=(-accel kvm -cpu host)
 fw=()
 if [ "$FIRMWARE" = uefi ]; then

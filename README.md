@@ -25,7 +25,7 @@ bruno status                 # motor, modelos, perfil, online/offline
 bruno chat "Resuma meu dia"  # conversa (REPL sem argumentos)
 bruno index ~/Documentos     # indexa documentos para busca semântica
 bruno search "contrato"      # busca híbrida
-bruno write proofread texto.md
+bruno write proofread -f texto.md   # revisa um arquivo (ou stdin)
 bruno setup                  # baixa o modelo recomendado para o seu hardware
 bruno audit                  # o que a IA fez e com qual permissão
 ```
