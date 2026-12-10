@@ -1,4 +1,4 @@
-# BRUNO OS 0.1 Experimental — live image (Fedora 43, KDE Plasma 6, x86_64)
+# BRUNO OS 0.1 Experimental — live image (Fedora @FEDORA@, KDE Plasma 6, x86_64)
 #
 # Build with:  scripts/build-iso.sh
 # The @BRUNO_REPO@ placeholder is replaced by the local package repository
@@ -18,8 +18,8 @@ network --bootproto=dhcp --device=link --activate
 rootpw --lock --iscrypted locked
 shutdown
 
-url --url=https://dl.fedoraproject.org/pub/fedora/linux/releases/43/Everything/x86_64/os/
-repo --name=fedora-updates --baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/43/Everything/x86_64/
+url --url=https://dl.fedoraproject.org/pub/fedora/linux/releases/@FEDORA@/Everything/x86_64/os/
+repo --name=fedora-updates --baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/@FEDORA@/Everything/x86_64/
 repo --name=bruno --baseurl=@BRUNO_REPO@ --cost=10
 
 %packages

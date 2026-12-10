@@ -1,6 +1,7 @@
 # BRUNO OS builder image: every tool needed to build packages and the ISO.
 # Build:  scripts/builder.sh image
-FROM docker.io/library/fedora:43
+ARG FEDORA_RELEASE=45
+FROM docker.io/library/fedora:${FEDORA_RELEASE}
 
 # Pin repos to the Fedora master mirror (deterministic, works behind strict egress).
 COPY infrastructure/build/fedora-pinned.repo /etc/yum.repos.d/

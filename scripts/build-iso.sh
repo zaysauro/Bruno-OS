@@ -31,18 +31,19 @@ if ! grep -qw vfat /proc/filesystems && ! modprobe -q vfat 2>/dev/null; then
 fi
 
 # 1. Kickstart: local repo, optional proxy, flatten and validate.
-sed "s|@BRUNO_REPO@|file://$OUT/repo|" distribution/kickstart/bruno-os-live.ks > "$KS_DIR/bruno-os-live.ks"
+FEDORA=$(cat distribution/FEDORA_RELEASE)
+sed -e "s|@BRUNO_REPO@|file://$OUT/repo|" -e "s|@FEDORA@|$FEDORA|g" distribution/kickstart/bruno-os-live.ks > "$KS_DIR/bruno-os-live.ks"
 if [ -n "${https_proxy:-}" ]; then
   sed -i -E "s|^(url --url=https?://[^ ]+)|\1 --proxy=$https_proxy|; s|^(repo --name=fedora-updates .*)$|\1 --proxy=$https_proxy|" "$KS_DIR/bruno-os-live.ks"
 fi
 ksflatten -c "$KS_DIR/bruno-os-live.ks" -o "$KS_DIR/bruno-os-live.flat.ks"
-ksvalidator -v F43 "$KS_DIR/bruno-os-live.flat.ks"
+ksvalidator -v "F$FEDORA" "$KS_DIR/bruno-os-live.flat.ks"
 
 # 2. Live image.
 livemedia-creator \
   --make-iso --no-virt \
   --ks "$KS_DIR/bruno-os-live.flat.ks" \
-  --project "BRUNO OS" --releasever 43 \
+  --project "BRUNO OS" --releasever "$FEDORA" \
   --volid "BRUNO-OS-${VERSION/./_}" \
   --iso-name "$ISO_NAME" \
   --dracut-conf distribution/iso/dracut-live.conf \

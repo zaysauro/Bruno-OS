@@ -77,6 +77,7 @@ magick -size 8x4 xc:'#1A2550' "$STAGE/$P/track.png"
 magick -size 8x4 gradient:'#38D5FF'-'#8B5CF6' -rotate 90 "$STAGE/$P/fill.png"
 
 inst distribution/packages/bruno-os/brand-os-release.sh usr/libexec/bruno-os/brand-os-release 0755
+inst distribution/anaconda/bruno-os.conf etc/anaconda/profile.d/bruno-os.conf
 inst distribution/packages/bruno-os/brand-sddm.sh usr/libexec/bruno-os/brand-sddm 0755
 if [ -f .cache/flathub.flatpakrepo ]; then
   inst .cache/flathub.flatpakrepo usr/share/bruno-os/flathub.flatpakrepo

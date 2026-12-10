@@ -127,10 +127,13 @@ cp -a %{stagedir}/. %{buildroot}/
 %{_datadir}/plasma/look-and-feel/org.brunoos.desktop/
 %{_datadir}/plymouth/themes/bruno/
 %{_sysconfdir}/xdg/plasma-workspace/env/bruno-os.sh
+%dir %{_sysconfdir}/anaconda
+%dir %{_sysconfdir}/anaconda/profile.d
+%config(noreplace) %{_sysconfdir}/anaconda/profile.d/bruno-os.conf
 %dir %{_libexecdir}/bruno-os
 %{_libexecdir}/bruno-os/brand-os-release
 %{_libexecdir}/bruno-os/brand-sddm
 
 %changelog
-* Thu Dec 10 2026 BRUNO OS Team <devel@brunoos.org> - 0.1.0-1
+* Thu Dec 10 2026 BRUNO OS contributors <bruno-os@users.noreply.github.com> - 0.1.0-1
 - BRUNO OS 0.1 Experimental

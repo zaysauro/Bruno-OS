@@ -9,7 +9,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${BRUNO_BUILDER_IMAGE:-bruno-os-builder:43}"
+FEDORA_RELEASE="${FEDORA_RELEASE:-$(cat "$ROOT/distribution/FEDORA_RELEASE")}"
+IMAGE="${BRUNO_BUILDER_IMAGE:-bruno-os-builder:$FEDORA_RELEASE}"
 ENGINE="${CONTAINER_ENGINE:-$(command -v podman || command -v docker)}"
 
 common_args=(--rm --privileged --network host -v "$ROOT:/src" -w /src)
@@ -31,7 +32,7 @@ case "${1:-}" in
     build_env=()
     [[ -n "${https_proxy:-}" ]] && build_env=(--build-arg "https_proxy=$https_proxy" --build-arg "http_proxy=${http_proxy:-$https_proxy}")
     DOCKER_BUILDKIT=1 "$ENGINE" build --network host "${secret[@]}" "${build_env[@]}" \
-      -t "$IMAGE" -f "$ROOT/infrastructure/build/Containerfile" "$ROOT"
+      --build-arg "FEDORA_RELEASE=$FEDORA_RELEASE" -t "$IMAGE" -f "$ROOT/infrastructure/build/Containerfile" "$ROOT"
     ;;
   run)
     shift
