@@ -25,6 +25,18 @@ em Fedora 45 e KDE Plasma 6, com uma IA nativa que roda **localmente e offline**
 | ![Desktop live do BRUNO OS](docs/screenshots/live-desktop.png) | ![Informações do sistema](docs/screenshots/about-system.png) |
 | **Menu de boot** | **Menu de aplicativos** |
 | ![GRUB](docs/screenshots/grub.png) | ![Instalar o BRUNO OS](docs/screenshots/menu-install.png) |
+| **BRUNO AI (assistente local)** | **`bruno status` no terminal** |
+| ![BRUNO AI](docs/screenshots/bruno-ai.png) | ![bruno status](docs/screenshots/terminal-bruno-status.png) |
+| **Menu iniciar** | **Arquivos (Dolphin)** |
+| ![Menu iniciar](docs/screenshots/start-menu.png) | ![Arquivos](docs/screenshots/files.png) |
+| **Writer (LibreOffice)** | **Calculadora** |
+| ![Writer](docs/screenshots/writer.png) | ![Calculadora](docs/screenshots/calculator.png) |
+| **Tela de bloqueio** | **Loja (Discover, offline)** |
+| ![Tela de bloqueio](docs/screenshots/lock-screen.png) | ![Loja](docs/screenshots/store.png) |
+
+Capturas feitas da ISO 0.1 rodando em QEMU (UEFI, sem aceleração de hardware),
+sessão live em pt-BR, sem rede. O modelo de IA não vem na ISO, por isso o BRUNO AI
+aparece como *offline* até um modelo ser baixado.
 
 ## Download
 
