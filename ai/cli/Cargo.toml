@@ -1,0 +1,21 @@
+[package]
+name = "bruno-cli"
+description = "Command-line client for BRUNO AI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "bruno"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+futures-util.workspace = true
+bruno-core.workspace = true

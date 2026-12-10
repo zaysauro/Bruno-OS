@@ -1,0 +1,15 @@
+{
+  "name": "BRUNO OS",
+  "version": "0.1",
+  "colors": {
+    "navy-950": "#060B1A", "navy-900": "#0A1128", "navy-800": "#111A3A", "navy-700": "#1A2550", "navy-600": "#26336A",
+    "electric-500": "#2E8BFF", "electric-400": "#5AA4FF", "cyan-400": "#38D5FF",
+    "violet-500": "#8B5CF6", "violet-400": "#A78BFA",
+    "text-primary": "#E8ECF8", "text-secondary": "#8E9AC0", "text-disabled": "#56608A",
+    "success": "#34D399", "warning": "#FBBF24", "danger": "#F87171"
+  },
+  "gradients": { "brand": ["#38D5FF", "#2E8BFF", "#8B5CF6"] },
+  "typography": { "family": "Inter", "mono": "JetBrains Mono, Source Code Pro, monospace", "scale": [12, 14, 16, 20, 24, 32, 48] },
+  "radius": { "small": 8, "medium": 14, "large": 22, "window": 12 },
+  "glass": { "fill": "rgba(17,26,58,0.62)", "border": "rgba(255,255,255,0.08)", "blur": 24 }
+}

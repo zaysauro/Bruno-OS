@@ -1,0 +1,15 @@
+[bruno-fedora]
+name=Fedora $releasever - $basearch (pinned)
+baseurl=https://dl.fedoraproject.org/pub/fedora/linux/releases/$releasever/Everything/$basearch/os/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-$releasever-$basearch
+metadata_expire=7d
+
+[bruno-fedora-updates]
+name=Fedora $releasever - $basearch - Updates (pinned)
+baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/$releasever/Everything/$basearch/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-$releasever-$basearch
+metadata_expire=6h

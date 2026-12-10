@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <title>BRUNO OS — Aurora</title>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1128"/><stop offset="0.55" stop-color="#060B1A"/><stop offset="1" stop-color="#0B0820"/>
+    </linearGradient>
+    <radialGradient id="blue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2E8BFF" stop-opacity="0.55"/><stop offset="1" stop-color="#2E8BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.5"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38D5FF" stop-opacity="0.35"/><stop offset="1" stop-color="#38D5FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38D5FF" stop-opacity="0"/><stop offset="0.35" stop-color="#2E8BFF" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#8B5CF6" stop-opacity="0.9"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96 0H0V96" fill="none" stroke="#2E8BFF" stroke-opacity="0.06" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="gridfade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="m"><rect width="3840" height="2160" fill="url(#gridfade)"/></mask>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#base)"/>
+  <rect width="3840" height="2160" fill="url(#grid)" mask="url(#m)"/>
+  <ellipse cx="900" cy="1500" rx="1500" ry="900" fill="url(#blue)"/>
+  <ellipse cx="3000" cy="700" rx="1400" ry="1000" fill="url(#violet)"/>
+  <ellipse cx="2100" cy="1150" rx="900" ry="500" fill="url(#cyan)"/>
+  <g fill="none" stroke="url(#wave)" stroke-linecap="round">
+    <path d="M-100 1500 C 700 1150, 1400 1750, 2100 1300 S 3300 900, 3950 1150" stroke-width="5" filter="url(#soft)"/>
+    <path d="M-100 1500 C 700 1150, 1400 1750, 2100 1300 S 3300 900, 3950 1150" stroke-width="3"/>
+    <path d="M-100 1580 C 800 1250, 1500 1820, 2200 1380 S 3350 1000, 3950 1240" stroke-width="2" stroke-opacity="0.6"/>
+    <path d="M-100 1660 C 900 1350, 1600 1890, 2300 1460 S 3400 1100, 3950 1330" stroke-width="1.5" stroke-opacity="0.35"/>
+  </g>
+  <g fill="#E8ECF8">
+    <circle cx="420" cy="300" r="2" opacity="0.5"/><circle cx="1210" cy="520" r="1.5" opacity="0.4"/>
+    <circle cx="2620" cy="260" r="2" opacity="0.45"/><circle cx="3420" cy="1650" r="1.5" opacity="0.35"/>
+    <circle cx="1780" cy="210" r="1.2" opacity="0.4"/><circle cx="3120" cy="420" r="1.8" opacity="0.5"/>
+    <circle cx="600" cy="980" r="1.4" opacity="0.3"/><circle cx="2380" cy="1900" r="1.6" opacity="0.3"/>
+  </g>
+</svg>

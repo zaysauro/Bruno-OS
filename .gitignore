@@ -1,0 +1,27 @@
+# Build outputs
+/target/
+/.cache/
+/out/
+/build/
+*.iso
+*.qcow2
+*.img
+*.rpm
+*.log
+
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets/
+online-api-key
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store

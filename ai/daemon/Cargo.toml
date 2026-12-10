@@ -1,0 +1,37 @@
+[package]
+name = "bruno-ai"
+description = "BRUNO AI: native, local-first AI service for BRUNO OS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "bruno-aid"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+rusqlite.workspace = true
+reqwest.workspace = true
+axum.workspace = true
+futures-util.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+clap.workspace = true
+bruno-core.workspace = true
+libc = "0.2"
+url = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile.workspace = true

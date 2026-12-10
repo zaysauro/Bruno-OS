@@ -1,0 +1,34 @@
+# BRUNO AI — system configuration (/etc/bruno-os/ai.toml)
+# Copy to ~/.config/bruno-os/ai.toml to override values for one user.
+
+[server]
+# Loopback only. Clients authenticate with the token written to
+# $XDG_RUNTIME_DIR/bruno-os/ai-token (mode 0600).
+listen = "127.0.0.1:7878"
+
+[ai]
+backend = "ollama"            # ollama | llamacpp
+profile = "auto"              # auto | lite | standard | advanced
+ollama_url = "http://127.0.0.1:11434"
+llamacpp_url = "http://127.0.0.1:8080"
+chat_model = ""               # empty = chosen by the profile
+embed_model = ""
+max_tool_rounds = 4
+num_ctx = 8192
+
+[online]
+enabled = false               # online provider (OpenAI-compatible API)
+provider_url = "https://api.openai.com/v1"
+model = ""
+api_key_file = "~/.config/bruno-os/secrets/online-api-key"
+search_url = ""               # e.g. https://searx.example.org/search
+probe_url = "https://fedoraproject.org/static/hotspot.txt"
+allow_web_tools = true
+
+[permissions]
+allowed_roots = ["~"]
+output_dir = "~/Documents/Bruno"
+
+[permissions.tools]
+# allow | ask | deny. Destructive tools can never be "allow".
+# web_fetch = "deny"

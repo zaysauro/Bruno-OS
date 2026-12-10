@@ -1,0 +1,9 @@
+module BrunoUI
+singleton Theme 1.0 Theme.qml
+GlassPanel 1.0 GlassPanel.qml
+BrunoButton 1.0 BrunoButton.qml
+BrunoLogo 1.0 BrunoLogo.qml
+Heading 1.0 Heading.qml
+Body 1.0 Body.qml
+ProgressLine 1.0 ProgressLine.qml
+Badge 1.0 Badge.qml

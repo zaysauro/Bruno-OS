@@ -1,0 +1,69 @@
+# BRUNO AI model catalog. Models are downloaded on demand, never shipped in the ISO.
+# Sizes are approximate download sizes (Q4_K_M quantization).
+
+[[profile]]
+id = "lite"
+name = "LITE"
+description = "Modelos compactos para computadores com poucos recursos (menos de 8 GB de RAM)."
+min_ram_gib = 4
+chat = "qwen2.5:1.5b"
+embed = "all-minilm"
+
+[[profile]]
+id = "standard"
+name = "STANDARD"
+description = "Uso geral: produtividade e assistência pessoal (8 GB de RAM ou mais)."
+min_ram_gib = 8
+chat = "qwen2.5:7b"
+embed = "nomic-embed-text"
+
+[[profile]]
+id = "advanced"
+name = "ADVANCED"
+description = "Modelos maiores para máquinas com 24 GB de RAM ou GPU com 12 GB de VRAM."
+min_ram_gib = 24
+min_vram_gib = 12
+chat = "qwen2.5:14b"
+embed = "nomic-embed-text"
+
+[[model]]
+id = "qwen2.5:0.5b"
+size_mib = 398
+purpose = "chat"
+gguf_url = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+
+[[model]]
+id = "qwen2.5:1.5b"
+size_mib = 986
+purpose = "chat"
+gguf_url = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+
+[[model]]
+id = "llama3.2:3b"
+size_mib = 2019
+purpose = "chat"
+gguf_url = "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+
+[[model]]
+id = "qwen2.5:7b"
+size_mib = 4683
+purpose = "chat"
+gguf_url = "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+
+[[model]]
+id = "qwen2.5:14b"
+size_mib = 8988
+purpose = "chat"
+gguf_url = "https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/resolve/main/Qwen2.5-14B-Instruct-Q4_K_M.gguf"
+
+[[model]]
+id = "all-minilm"
+size_mib = 46
+purpose = "embed"
+gguf_url = ""
+
+[[model]]
+id = "nomic-embed-text"
+size_mib = 274
+purpose = "embed"
+gguf_url = "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_K_M.gguf"
