@@ -1,6 +1,7 @@
 # Unattended installation used by the VM install test (tests/install/README.md).
 # WIPES THE FIRST DISK. Never use on a real machine.
 text
+xconfig --startxonboot
 # Payload: the live root filesystem from the boot media.
 liveimg --url=file:///run/initramfs/live/LiveOS/squashfs.img
 lang pt_BR.UTF-8

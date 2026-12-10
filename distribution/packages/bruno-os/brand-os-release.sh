@@ -17,6 +17,7 @@ sed -i \
   -e 's|^BUG_REPORT_URL=.*|BUG_REPORT_URL="https://github.com/zaysauro/bruno-os/issues"|' \
   -e 's/^VARIANT=.*/VARIANT="Experimental"/' \
   -e 's/^VARIANT_ID=.*/VARIANT_ID=bruno/' \
+  -e 's/^DEFAULT_HOSTNAME=.*/DEFAULT_HOSTNAME="bruno-os"/' \
   "$f"
 grep -q '^VARIANT=' "$f" || echo 'VARIANT="Experimental"' >> "$f"
 grep -q '^VARIANT_ID=' "$f" || echo 'VARIANT_ID=bruno' >> "$f"

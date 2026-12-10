@@ -12,7 +12,7 @@ Legenda: ✅ feito e testado · 🔄 em andamento · ⏳ planejado
 - ✅ Pacotes RPM (`bruno-os`, `bruno-ai`, `bruno-ai-starter-models`, `bruno-os-apps`, `bruno-os-branding`, `bruno-llama-cpp`)
 - ✅ ISO live (kickstart + livemedia-creator) — construída e com boot validado em QEMU/UEFI (GRUB, Plymouth, Plasma, BRUNO AI)
 - 🔄 Base Fedora 45 (Fedora 43 chegou ao fim do suporte em 2026-12-02)
-- 🔄 Instalação em disco virtual (Anaconda, kickstart automatizado) e boot do sistema instalado
+- ✅ Instalação em disco virtual (Anaconda, kickstart automatizado, UEFI + btrfs) e boot do sistema instalado até o desktop (validado com a imagem F43)
 - ⏳ Teste em hardware real / KVM (desempenho do desktop e da IA)
 - ⏳ CI verde no GitHub Actions
 - ⏳ Release com ISO + SHA256
