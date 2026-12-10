@@ -11,7 +11,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `bruno-app` (host Qt 6/QML), design system BrunoUI, tela de boas-vindas, janela do BRUNO AI, calculadora.
 - Identidade visual: logo, wordmark, ícones, wallpaper Aurora, esquema BrunoDark, look-and-feel `org.brunoos.desktop`, splash, tema Plymouth.
 - Empacotamento RPM, build do llama.cpp, kickstart live, scripts de build da ISO, CI.
-- Documentação: ARCHITECTURE, SECURITY, ROADMAP, CONTRIBUTING, guias em `docs/`.
+- Documentação: ARCHITECTURE, SECURITY, ROADMAP, CONTRIBUTING, guias em `docs/` (incluindo `docs/design-system.md`).
+- Verificação SHA-256 dos modelos baixados: o catálogo traz o hash de cada GGUF e o `bruno-aid` apaga o arquivo se não conferir.
+
+### Corrigido
+- Tamanhos do catálogo de modelos (misturavam MB e valores errados); agora em MiB, conferidos no Hugging Face.
+- Nome de host padrão `bruno-os` (antes `fedora`).
 
 ### Problemas conhecidos
 - Sem KVM (emulação TCG) o desktop leva vários minutos para iniciar e a IA fica
@@ -22,5 +27,5 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `liveinst` ignora `--kickstart`; instalação automatizada usa `anaconda --text`
   com payload `liveimg` (ver `tests/install`).
 - Modelo inicial (Qwen2.5 0.5B) é limitado; baixe o modelo do seu perfil com `bruno setup`.
-- URLs de download de modelos do catálogo (Hugging Face) ainda não foram testadas
-  neste ambiente de build.
+- As 6 URLs do catálogo respondem (HTTP 302 para a CDN do Hugging Face); só o
+  `nomic-embed-text` foi baixado de ponta a ponta nos testes (os demais têm 0,5–9 GB).
