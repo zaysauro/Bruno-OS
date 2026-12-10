@@ -49,6 +49,7 @@ livemedia-creator \
   --resultdir "$OUT/iso" --tmp "$OUT/tmp" \
   --logfile "$OUT/logs/livemedia.log"
 
-cp /tmp/bruno-os-packages.txt "$OUT/iso/packages.txt" 2>/dev/null || :
+# livemedia-creator leaves the image at images/boot.iso in some versions.
+[ -f "$OUT/iso/$ISO_NAME" ] || mv "$OUT/iso/images/boot.iso" "$OUT/iso/$ISO_NAME"
 (cd "$OUT/iso" && sha256sum "$ISO_NAME" > "$ISO_NAME.sha256")
 ls -la "$OUT/iso"
