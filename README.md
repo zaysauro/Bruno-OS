@@ -28,9 +28,11 @@ em Fedora 45 e KDE Plasma 6, com uma IA nativa que roda **localmente e offline**
 
 ## Download
 
-A ISO **BRUNO OS 0.1 Experimental** (x86_64, BIOS e UEFI) está em
-[Releases](https://github.com/zaysauro/Bruno-OS/releases), em partes de até
-1,9 GB. Como juntar, verificar e instalar: [docs/installation.md](docs/installation.md).
+A ISO **BRUNO OS 0.1 Experimental** (x86_64, BIOS e UEFI, ~5 GB) ainda não está
+publicada em [Releases](https://github.com/zaysauro/Bruno-OS/releases). Quando
+estiver, virá em partes de até 1,9 GB (limite de 2 GB por arquivo do GitHub).
+Enquanto isso, construa a ISO com os passos de [Construindo a ISO](#construindo-a-iso).
+Como juntar, verificar e instalar: [docs/installation.md](docs/installation.md).
 
 ## Uso rápido do BRUNO AI
 
