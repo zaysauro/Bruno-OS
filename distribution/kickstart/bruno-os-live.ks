@@ -90,6 +90,15 @@ plymouth-set-default-theme bruno
 /usr/libexec/bruno-os/brand-os-release
 /usr/libexec/bruno-os/brand-sddm
 
+# Installer shortcut: BRUNO icon and name instead of the Fedora ones.
+if [ -f /usr/share/applications/liveinst.desktop ]; then
+    sed -i -e 's/^Icon=.*/Icon=bruno-os/' \
+        -e 's/^Name=.*/Name=Install BRUNO OS/' \
+        -e 's/^Name\[pt_BR\]=.*/Name[pt_BR]=Instalar o BRUNO OS/' \
+        -e 's/^Name\[pt\]=.*/Name[pt]=Instalar o BRUNO OS/' \
+        /usr/share/applications/liveinst.desktop
+fi
+
 # Flathub for the software center.
 flatpak remote-add --system --if-not-exists flathub /usr/share/bruno-os/flathub.flatpakrepo
 
