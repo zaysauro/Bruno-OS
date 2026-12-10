@@ -96,6 +96,15 @@ enum ModelsCmd {
     Pull { model: String },
     /// Catálogo e perfis.
     Catalog,
+    /// Importar um arquivo GGUF (por exemplo, de um pendrive) — uso offline.
+    Import {
+        file: String,
+        /// Nome do modelo (ex.: qwen2.5:7b). Padrão: nome do arquivo.
+        #[arg(long)]
+        name: Option<String>,
+    },
+    /// Remover um modelo baixado.
+    Remove { name: String },
 }
 
 #[derive(Subcommand)]
@@ -426,6 +435,34 @@ async fn run() -> Result<()> {
                 }
             }
             ModelsCmd::Pull { model } => pull(&c, &model).await?,
+            ModelsCmd::Import { file, name } => {
+                let abs =
+                    std::fs::canonicalize(&file).with_context(|| format!("{file} não existe"))?;
+                let name = name.unwrap_or_else(|| {
+                    abs.file_stem()
+                        .map(|s| s.to_string_lossy().into_owned())
+                        .unwrap_or_default()
+                });
+                let r = c
+                    .post("/v1/models/import", json!({ "path": abs, "name": name }))
+                    .await?;
+                println!(
+                    "Modelo importado: {} → {}",
+                    r["imported"].as_str().unwrap_or(""),
+                    r["path"].as_str().unwrap_or("")
+                );
+            }
+            ModelsCmd::Remove { name } => {
+                let r = c.post("/v1/models/remove", json!({ "name": name })).await?;
+                println!(
+                    "{}",
+                    if r["removed"] == true {
+                        "Removido."
+                    } else {
+                        "Modelo não encontrado."
+                    }
+                );
+            }
             ModelsCmd::Catalog => {
                 let p = c.get("/v1/profiles").await?;
                 for pr in p["profiles"].as_array().into_iter().flatten() {

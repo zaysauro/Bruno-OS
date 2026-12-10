@@ -27,7 +27,7 @@ pub fn matches(installed: &str, wanted: &str) -> bool {
     installed == wanted || (!wanted.contains(':') && installed == format!("{wanted}:latest"))
 }
 
-fn is_embedding_model(name: &str) -> bool {
+pub fn is_embedding_model(name: &str) -> bool {
     let n = name.to_lowercase();
     n.contains("embed") || n.contains("minilm") || n.contains("bge")
 }

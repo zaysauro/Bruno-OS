@@ -96,6 +96,16 @@ async fn main() -> Result<()> {
     let local = listener.local_addr()?;
     write_private(&runtime.join("ai-token"), &token)?;
     write_private(&runtime.join("ai-endpoint"), &format!("http://{local}"))?;
+    let reaper = state.clone();
+    tokio::spawn(async move {
+        let mut t = tokio::time::interval(std::time::Duration::from_secs(60));
+        loop {
+            t.tick().await;
+            if let bruno_ai::providers::Backend::Managed(b) = &reaper.local {
+                b.reap_idle().await;
+            }
+        }
+    });
     tracing::info!(endpoint = %local, data = %data_dir.display(), engine = state.local.name(), "BRUNO AI ready");
 
     axum::serve(listener, api::router(state))

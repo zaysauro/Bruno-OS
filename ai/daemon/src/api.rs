@@ -26,6 +26,8 @@ pub fn router(state: Arc<State>) -> Router {
         .route("/v1/profiles", get(profiles))
         .route("/v1/models", get(models))
         .route("/v1/models/pull", post(pull))
+        .route("/v1/models/import", post(import_model))
+        .route("/v1/models/remove", post(remove_model))
         .route("/v1/chat", post(chat))
         .route("/v1/write", post(write))
         .route("/v1/conversations", get(conversations))
@@ -152,7 +154,84 @@ async fn models(AxState(st): S) -> ApiResult<Value> {
         .list_models()
         .await
         .map_err(|e| ApiError(StatusCode::SERVICE_UNAVAILABLE, e.to_string()))?;
-    Ok(Json(json!({ "engine": st.local.name(), "models": m })))
+    let running = match &st.local {
+        crate::providers::Backend::Managed(b) => b.running().await,
+        _ => vec![],
+    };
+    Ok(Json(
+        json!({ "engine": st.local.name(), "models": m, "running": running }),
+    ))
+}
+
+#[derive(Deserialize)]
+struct ImportInput {
+    path: String,
+    name: String,
+}
+
+/// Imports a GGUF file (e.g. from a USB drive) — managed llama.cpp only.
+/// The source must be inside the AI sandbox or on removable media.
+async fn import_model(AxState(st): S, Json(i): Json<ImportInput>) -> ApiResult<Value> {
+    let crate::providers::Backend::Managed(b) = &st.local else {
+        return Err(ApiError(
+            StatusCode::BAD_REQUEST,
+            "model import is only available with the managed llama.cpp engine".into(),
+        ));
+    };
+    let raw = std::path::Path::new(&i.path);
+    let canonical = raw
+        .canonicalize()
+        .map_err(|e| ApiError(StatusCode::BAD_REQUEST, format!("{}: {e}", raw.display())))?;
+    let removable = ["/run/media", "/media", "/mnt"]
+        .iter()
+        .any(|m| canonical.starts_with(m));
+    let src = if removable {
+        canonical
+    } else {
+        st.policy
+            .check_path(raw, true)
+            .map_err(|e| ApiError(StatusCode::FORBIDDEN, e.to_string()))?
+    };
+    let name = i.name.trim();
+    if name.is_empty() {
+        return Err(ApiError(StatusCode::BAD_REQUEST, "empty model name".into()));
+    }
+    let dest = b
+        .import(&src, name)
+        .map_err(|e| ApiError(StatusCode::BAD_REQUEST, e.to_string()))?;
+    let _ = st.audit.record(
+        "user",
+        "model_import",
+        &format!("{} -> {}", src.display(), dest.display()),
+        "allow",
+        "ok",
+    );
+    Ok(Json(json!({ "imported": name, "path": dest })))
+}
+
+#[derive(Deserialize)]
+struct NameInput {
+    name: String,
+}
+
+async fn remove_model(AxState(st): S, Json(i): Json<NameInput>) -> ApiResult<Value> {
+    let crate::providers::Backend::Managed(b) = &st.local else {
+        return Err(ApiError(
+            StatusCode::BAD_REQUEST,
+            "use the engine's own tools to remove models (e.g. `ollama rm`)".into(),
+        ));
+    };
+    let removed = b
+        .remove(&i.name)
+        .map_err(|e| ApiError(StatusCode::BAD_REQUEST, e.to_string()))?;
+    let _ = st.audit.record(
+        "user",
+        "model_remove",
+        &i.name,
+        "allow",
+        if removed { "ok" } else { "not found" },
+    );
+    Ok(Json(json!({ "removed": removed })))
 }
 
 #[derive(Deserialize)]

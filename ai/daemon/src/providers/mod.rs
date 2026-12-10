@@ -1,6 +1,7 @@
 //! Inference adapters. The rest of BRUNO AI talks only to [`Backend`], so
 //! the inference engine (Ollama, llama.cpp, an online API) is swappable.
 
+pub mod llamacpp;
 pub mod ollama;
 pub mod openai;
 
@@ -110,6 +111,7 @@ pub type Result<T> = std::result::Result<T, ProviderError>;
 pub enum Backend {
     Ollama(ollama::Ollama),
     OpenAi(openai::OpenAiCompat),
+    Managed(Box<llamacpp::LlamaManaged>),
 }
 
 impl Backend {
@@ -117,6 +119,7 @@ impl Backend {
         match self {
             Backend::Ollama(_) => "ollama",
             Backend::OpenAi(o) => o.label(),
+            Backend::Managed(_) => "llama.cpp",
         }
     }
 
@@ -124,6 +127,7 @@ impl Backend {
         match self {
             Backend::Ollama(b) => b.version().await,
             Backend::OpenAi(b) => b.health().await,
+            Backend::Managed(b) => b.health().await,
         }
     }
 
@@ -131,6 +135,7 @@ impl Backend {
         match self {
             Backend::Ollama(b) => b.list_models().await,
             Backend::OpenAi(b) => b.list_models().await,
+            Backend::Managed(b) => b.list_models().await,
         }
     }
 
@@ -143,6 +148,7 @@ impl Backend {
         match self {
             Backend::Ollama(b) => b.chat(req, tokens).await,
             Backend::OpenAi(b) => b.chat(req, tokens).await,
+            Backend::Managed(b) => b.chat(req, tokens).await,
         }
     }
 
@@ -150,12 +156,14 @@ impl Backend {
         match self {
             Backend::Ollama(b) => b.embed(model, input).await,
             Backend::OpenAi(b) => b.embed(model, input).await,
+            Backend::Managed(b) => b.embed(model, input).await,
         }
     }
 
     pub async fn pull(&self, model: &str, progress: &mpsc::Sender<PullProgress>) -> Result<()> {
         match self {
             Backend::Ollama(b) => b.pull(model, progress).await,
+            Backend::Managed(b) => b.pull(model, progress).await,
             Backend::OpenAi(_) => Err(ProviderError::Unsupported(
                 "downloading models through this engine; use `bruno models download` for GGUF files",
             )),

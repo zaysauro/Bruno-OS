@@ -97,6 +97,7 @@ async fn setup() -> Env {
 
     let home = tempfile::tempdir().unwrap();
     let mut cfg = AiConfig::default();
+    cfg.ai.backend = bruno_ai::config::BackendKind::Ollama;
     cfg.ai.ollama_url = engine_url;
     cfg.online.probe_url = String::new(); // always offline
     cfg.permissions.allowed_roots = vec![home.path().to_string_lossy().into()];

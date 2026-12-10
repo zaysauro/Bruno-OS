@@ -1,10 +1,11 @@
 //! Shared daemon state.
 
-use crate::config::{AiConfig, BackendKind};
+use crate::config::{AiConfig, BackendKind, LlamaMode};
 use crate::hardware::{self, Hardware};
 use crate::memory::Memory;
 use crate::online::Connectivity;
 use crate::profiles::Catalog;
+use crate::providers::llamacpp::{LlamaManaged, ManagedConfig};
 use crate::providers::{ollama::Ollama, openai::OpenAiCompat, Backend};
 use bruno_core::audit::AuditLog;
 use bruno_core::permissions::Policy;
@@ -51,14 +52,42 @@ impl State {
         memory: Memory,
         audit: AuditLog,
     ) -> Self {
-        let local = match cfg.ai.backend {
-            BackendKind::Ollama => Backend::Ollama(Ollama::new(&cfg.ai.ollama_url)),
-            BackendKind::Llamacpp => Backend::OpenAi(OpenAiCompat::new(
+        let hardware = hardware::detect(&data_dir);
+        let catalog = Catalog::builtin();
+        let local = match (cfg.ai.backend, cfg.ai.llamacpp_mode) {
+            (BackendKind::Ollama, _) => Backend::Ollama(Ollama::new(&cfg.ai.ollama_url)),
+            (BackendKind::Llamacpp, LlamaMode::External) => Backend::OpenAi(OpenAiCompat::new(
                 &cfg.ai.llamacpp_url,
                 None,
                 "llama.cpp",
                 true,
             )),
+            (BackendKind::Llamacpp, LlamaMode::Managed) => {
+                // Offload to the GPU only when a real (non-virtual) GPU exists;
+                // software Vulkan (lavapipe) would be slower than the CPU backend.
+                let real_gpu = hardware
+                    .gpus
+                    .iter()
+                    .any(|g| matches!(g.vendor.as_str(), "amd" | "nvidia" | "intel"));
+                let gpu_layers = match cfg.ai.gpu_layers {
+                    n if n >= 0 => n as u32,
+                    _ if real_gpu => 999,
+                    _ => 0,
+                };
+                Backend::Managed(Box::new(LlamaManaged::new(ManagedConfig {
+                    server_bin: cfg.ai.llama_server.clone().into(),
+                    models_dir: data_dir.join("models"),
+                    system_models_dirs: vec!["/usr/share/bruno-os/models".into()],
+                    ctx: cfg.ai.num_ctx,
+                    gpu_layers,
+                    idle: std::time::Duration::from_secs(cfg.ai.idle_minutes.max(1) * 60),
+                    urls: catalog
+                        .models
+                        .iter()
+                        .map(|m| (m.id.clone(), m.gguf_url.clone()))
+                        .collect(),
+                })))
+            }
         };
         let online_backend = (cfg.online.enabled && !cfg.online.model.is_empty()).then(|| {
             Backend::OpenAi(OpenAiCompat::new(
@@ -83,8 +112,8 @@ impl State {
         Self {
             policy: Policy::from_config(&cfg.permissions),
             connectivity: Connectivity::new(&cfg.online.probe_url),
-            hardware: RwLock::new(hardware::detect(&data_dir)),
-            catalog: Catalog::builtin(),
+            hardware: RwLock::new(hardware),
+            catalog,
             pending: Mutex::new(HashMap::new()),
             memory,
             audit,

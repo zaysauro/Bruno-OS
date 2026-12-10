@@ -7,7 +7,7 @@ name = "LITE"
 description = "Modelos compactos para computadores com poucos recursos (menos de 8 GB de RAM)."
 min_ram_gib = 4
 chat = "qwen2.5:1.5b"
-embed = "all-minilm"
+embed = "nomic-embed-text"
 
 [[profile]]
 id = "standard"
@@ -64,6 +64,6 @@ gguf_url = ""
 
 [[model]]
 id = "nomic-embed-text"
-size_mib = 274
+size_mib = 84
 purpose = "embed"
 gguf_url = "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_K_M.gguf"

@@ -7,7 +7,11 @@
 listen = "127.0.0.1:7878"
 
 [ai]
-backend = "ollama"            # ollama | llamacpp
+backend = "llamacpp"          # llamacpp | ollama
+llamacpp_mode = "managed"     # managed: BRUNO AI runs llama-server itself; external: use llamacpp_url
+llama_server = "/usr/lib64/bruno-os/llama/llama-server"
+gpu_layers = -1               # -1 = automatic (GPU via Vulkan when a real GPU exists)
+idle_minutes = 10             # unload models after this much inactivity
 profile = "auto"              # auto | lite | standard | advanced
 ollama_url = "http://127.0.0.1:11434"
 llamacpp_url = "http://127.0.0.1:8080"

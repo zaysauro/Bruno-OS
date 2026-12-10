@@ -103,18 +103,32 @@ fn system_prompt(state: &State, input: &ChatInput, hits: &[Hit]) -> String {
 }
 
 /// Embedding model for the active profile (config override first).
-fn embed_model(state: &State) -> String {
-    if state.cfg.ai.embed_model.is_empty() {
+/// Embedding model: configuration override, then the profile's model, then
+/// any installed embedding model (e.g. the starter model shipped in the ISO).
+async fn embed_model(state: &State) -> String {
+    let preferred = if state.cfg.ai.embed_model.is_empty() {
         state.profile().embed
     } else {
         state.cfg.ai.embed_model.clone()
+    };
+    let installed = state.local.list_models().await.unwrap_or_default();
+    if installed
+        .iter()
+        .any(|m| crate::router::matches(&m.name, &preferred))
+    {
+        return preferred;
     }
+    installed
+        .into_iter()
+        .map(|m| m.name)
+        .find(|n| crate::router::is_embedding_model(n))
+        .unwrap_or(preferred)
 }
 
 /// Hybrid retrieval: vector search when an embedding model works, plus keyword search.
 pub async fn retrieve(state: &State, query: &str, k: usize) -> Vec<Hit> {
     let mut hits = Vec::new();
-    let model = embed_model(state);
+    let model = embed_model(state).await;
     if let Ok(v) = state.local.embed(&model, &[query.to_string()]).await {
         if let Some(q) = v.first() {
             hits.extend(
@@ -181,7 +195,7 @@ pub async fn index_path(state: &State, path: &Path) -> Result<IndexReport, Strin
     .map_err(|e| e.to_string())?;
     files.extend(collected);
 
-    let model = embed_model(state);
+    let model = embed_model(state).await;
     let mut report = IndexReport::default();
     let mut embed_ok = true;
     for f in files {

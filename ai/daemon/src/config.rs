@@ -30,9 +30,19 @@ impl Default for ServerConfig {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum BackendKind {
-    #[default]
     Ollama,
+    #[default]
     Llamacpp,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum LlamaMode {
+    /// BRUNO AI starts and stops llama-server itself (default).
+    #[default]
+    Managed,
+    /// Use an already running llama-server at `llamacpp_url`.
+    External,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -43,6 +53,13 @@ pub struct EngineConfig {
     pub profile: String,
     pub ollama_url: String,
     pub llamacpp_url: String,
+    pub llamacpp_mode: LlamaMode,
+    /// llama-server binary used in managed mode.
+    pub llama_server: String,
+    /// Layers offloaded to the GPU (Vulkan). -1 = automatic.
+    pub gpu_layers: i32,
+    /// Managed engines are stopped after this many idle minutes.
+    pub idle_minutes: u64,
     /// Overrides the profile's chat model when non-empty.
     pub chat_model: String,
     /// Overrides the profile's embedding model when non-empty.
@@ -56,10 +73,14 @@ pub struct EngineConfig {
 impl Default for EngineConfig {
     fn default() -> Self {
         Self {
-            backend: BackendKind::Ollama,
+            backend: BackendKind::Llamacpp,
             profile: "auto".into(),
             ollama_url: "http://127.0.0.1:11434".into(),
             llamacpp_url: "http://127.0.0.1:8080".into(),
+            llamacpp_mode: LlamaMode::Managed,
+            llama_server: "/usr/lib64/bruno-os/llama/llama-server".into(),
+            gpu_layers: -1,
+            idle_minutes: 10,
             chat_model: String::new(),
             embed_model: String::new(),
             max_tool_rounds: 4,

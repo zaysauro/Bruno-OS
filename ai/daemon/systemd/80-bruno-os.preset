@@ -1,0 +1,2 @@
+# BRUNO OS: the AI service starts automatically for every user.
+enable bruno-ai.service
