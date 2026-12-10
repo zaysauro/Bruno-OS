@@ -11,9 +11,20 @@
 | Disco | 30 GB | 60 GB+ (modelos maiores ocupam 1–9 GB cada) |
 | Firmware | BIOS ou UEFI (Secure Boot: usa o shim/kernel assinados do Fedora) | |
 
-## 1. Verifique a ISO
+## 1. Baixe e verifique a ISO
+A ISO (~5 GB) fica na página de
+[Releases](https://github.com/zaysauro/Bruno-OS/releases) dividida em partes de
+até 1,9 GB, porque o GitHub limita cada arquivo a 2 GB. Baixe todas as partes
+`bruno-os-0.1-x86_64.iso.part-*` e o arquivo `.sha256` na mesma pasta e junte:
+
 ```sh
+cat bruno-os-0.1-x86_64.iso.part-* > bruno-os-0.1-x86_64.iso   # Linux/macOS
 sha256sum -c bruno-os-0.1-x86_64.iso.sha256
+```
+No Windows (PowerShell ou cmd):
+```bat
+copy /b bruno-os-0.1-x86_64.iso.part-aa + bruno-os-0.1-x86_64.iso.part-ab + bruno-os-0.1-x86_64.iso.part-ac bruno-os-0.1-x86_64.iso
+certutil -hashfile bruno-os-0.1-x86_64.iso SHA256
 ```
 
 ## 2. Pendrive
@@ -28,12 +39,11 @@ Windows/macOS use o Fedora Media Writer ou balenaEtcher.
 * Teste automatizado sem interface: `scripts/test-iso.sh out/iso/bruno-os-0.1-x86_64.iso uefi`.
 
 ## 4. Sessão live e instalação
-1. No menu de boot escolha **Start BRUNO OS**.
+1. No menu de boot escolha **Start BRUNO OS 0.1**.
 2. A sessão live entra no Plasma com o usuário `liveuser` (sem senha); a tela
    de boas-vindas abre automaticamente.
-3. Clique em **Instalar no disco** (ou no atalho "Install to Hard Drive"). O
-   instalador é o Anaconda do Fedora: escolha idioma, disco, crie o usuário e
-   aguarde.
+3. Clique em **Instalar o BRUNO OS**. O instalador é o Anaconda (do Fedora),
+   com a identidade do BRUNO OS: escolha idioma, disco, crie o usuário e aguarde.
 4. Reinicie e remova a mídia.
 
 ## 5. Primeiro uso
