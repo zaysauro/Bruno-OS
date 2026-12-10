@@ -17,13 +17,24 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### Corrigido
 - Tamanhos do catálogo de modelos (misturavam MB e valores errados); agora em MiB, conferidos no Hugging Face.
 - Nome de host padrão `bruno-os` (antes `fedora`).
+- Menu do GRUB mostra "Start BRUNO OS 0.1" (antes a versão do Fedora).
+- Marca Fedora removida da aparência: pacote `bruno-os-logos` substitui `fedora-logos`
+  (ícone do menu, Informações do sistema, instalador); `/etc/system-release` diz
+  "BRUNO OS release 0.1"; tela de login (Plasma Login Manager) com o papel de parede BRUNO;
+  atalho "Instalar o BRUNO OS" com ícone próprio.
 
 ### Problemas conhecidos
 - Sem KVM (emulação TCG) o desktop leva vários minutos para iniciar e a IA fica
   muito lenta; com `-cpu max` o llvmpipe derruba o KWin (problema do emulador).
-- O menu do GRUB mostra a versão do Fedora ("BRUNO OS 45") em vez de "0.1".
-- O atalho "Instalar no disco rígido" usa o ícone do Fedora (fedora-logos é
-  dependência do Anaconda).
+- Instalador gráfico (Anaconda Web UI) não abriu no teste em QEMU sem KVM: o script
+  `webui-desktop` do Fedora espera só 60 s pelo Anaconda, que levou ~20 min emulado.
+  Precisa ser confirmado em hardware real ou KVM. A instalação automática em modo
+  texto foi validada na base Fedora 43; na base 45 ainda não.
+- "Informações do sistema" mostra "BRUNO OS 45" (usa `VERSION_ID`, mantido em 45 por
+  compatibilidade); correção prevista com `UseOSReleaseVersion`.
+- Na sessão live a tela bloqueia após alguns minutos parada (Enter desbloqueia, sem senha).
+- As opções "Fedora" continuam listadas em Tema global e Papel de parede (pacotes exigidos
+  pelo Plasma); o padrão é o BRUNO.
 - `liveinst` ignora `--kickstart`; instalação automatizada usa `anaconda --text`
   com payload `liveimg` (ver `tests/install`).
 - Modelo inicial (Qwen2.5 0.5B) é limitado; baixe o modelo do seu perfil com `bruno setup`.

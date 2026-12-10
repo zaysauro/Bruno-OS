@@ -18,6 +18,14 @@ em Fedora 45 e KDE Plasma 6, com uma IA nativa que roda **localmente e offline**
 * **Identidade própria:** azul-marinho escuro, azul elétrico, violeta,
   glassmorphism, fonte Inter, dock flutuante, animação de boot.
 
+## Capturas de tela
+
+| Sessão live | Sobre este sistema |
+|---|---|
+| ![Desktop live do BRUNO OS](docs/screenshots/live-desktop.png) | ![Informações do sistema](docs/screenshots/about-system.png) |
+| **Menu de boot** | **Menu de aplicativos** |
+| ![GRUB](docs/screenshots/grub.png) | ![Instalar o BRUNO OS](docs/screenshots/menu-install.png) |
+
 ## Download
 
 A ISO **BRUNO OS 0.1 Experimental** (x86_64, BIOS e UEFI) está em
