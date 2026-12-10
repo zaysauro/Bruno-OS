@@ -12,3 +12,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Identidade visual: logo, wordmark, ícones, wallpaper Aurora, esquema BrunoDark, look-and-feel `org.brunoos.desktop`, splash, tema Plymouth.
 - Empacotamento RPM, build do llama.cpp, kickstart live, scripts de build da ISO, CI.
 - Documentação: ARCHITECTURE, SECURITY, ROADMAP, CONTRIBUTING, guias em `docs/`.
+
+### Problemas conhecidos
+- Sem KVM (emulação TCG) o desktop leva vários minutos para iniciar e a IA fica
+  muito lenta; com `-cpu max` o llvmpipe derruba o KWin (problema do emulador).
+- O menu do GRUB mostra a versão do Fedora ("BRUNO OS 45") em vez de "0.1".
+- O atalho "Instalar no disco rígido" usa o ícone do Fedora (fedora-logos é
+  dependência do Anaconda).
+- `liveinst` ignora `--kickstart`; instalação automatizada usa `anaconda --text`
+  com payload `liveimg` (ver `tests/install`).
+- Modelo inicial (Qwen2.5 0.5B) é limitado; baixe o modelo do seu perfil com `bruno setup`.
+- URLs de download de modelos do catálogo (Hugging Face) ainda não foram testadas
+  neste ambiente de build.

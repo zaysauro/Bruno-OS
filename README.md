@@ -1,13 +1,13 @@
 # BRUNO OS
 
 **A Personal AI Operating System** — um sistema operacional Linux real, baseado
-em Fedora 43 e KDE Plasma 6, com uma IA nativa que roda **localmente e offline**.
+em Fedora 45 e KDE Plasma 6, com uma IA nativa que roda **localmente e offline**.
 
 > Status: **0.1 Experimental** (em desenvolvimento). Veja o [ROADMAP](ROADMAP.md).
 
 ## O que é
 
-* **Base:** Fedora 43 x86_64, systemd, KDE Plasma 6 (Wayland), Flatpak/Flathub.
+* **Base:** Fedora 45 x86_64, systemd, KDE Plasma 6 (Wayland), Flatpak/Flathub.
 * **BRUNO AI:** serviço local (`bruno-aid`, Rust) com chat, memória
   persistente, busca semântica em documentos, ferramentas com permissões e
   confirmação, log de auditoria. Motor llama.cpp com modelos GGUF; Ollama e
@@ -36,7 +36,7 @@ Requisitos: Linux x86_64, Docker ou Podman, ~40 GB livres, acesso a
 `dl.fedoraproject.org`.
 
 ```sh
-scripts/builder.sh image                         # container de build Fedora 43
+scripts/builder.sh image                         # container de build Fedora 45
 scripts/builder.sh run scripts/build-llama.sh    # RPM do motor llama.cpp
 scripts/builder.sh run scripts/build-packages.sh # RPMs do BRUNO OS -> out/repo
 scripts/builder.sh run scripts/build-iso.sh      # ISO -> out/iso
@@ -55,7 +55,7 @@ Instalação e teste em máquina virtual: [docs/installation.md](docs/installati
 
 ## English
 
-BRUNO OS is a real, installable Linux distribution (Fedora 43 + KDE Plasma 6)
+BRUNO OS is a real, installable Linux distribution (Fedora 45 + KDE Plasma 6)
 with a native, local-first AI assistant: a Rust user service exposing a
 loopback-only API, llama.cpp inference with offline starter models, SQLite
 memory with semantic document search, permissioned tools with confirmations

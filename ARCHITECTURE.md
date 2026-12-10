@@ -4,7 +4,7 @@
 
 ## Visão geral
 
-BRUNO OS é uma distribuição Linux baseada em **Fedora 43**, com **KDE Plasma 6
+BRUNO OS é uma distribuição Linux baseada em **Fedora 45**, com **KDE Plasma 6
 (Wayland)**, systemd e Flatpak. A camada própria do BRUNO OS é instalada como
 pacotes RPM sobre o Fedora e é composta por:
 
@@ -22,7 +22,7 @@ pacotes RPM sobre o Fedora e é composta por:
 │  bruno-llama-cpp (llama-server, CPU com dispatch AVX/AVX2/AVX512 +   │
 │  Vulkan) · modelos GGUF                                              │
 ├──────────────────────────────────────────────────────────────────────┤
-│  Fedora 43 · KDE Plasma 6 · SDDM · Plymouth · Flatpak/Flathub        │
+│  Fedora 45 · KDE Plasma 6 · SDDM · Plymouth · Flatpak/Flathub        │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -41,7 +41,7 @@ pacotes RPM sobre o Fedora e é composta por:
 | `distribution/packages` | Specs RPM (`bruno-os`, `bruno-llama-cpp`). |
 | `distribution/kickstart` | Kickstart da imagem live. |
 | `distribution/iso` | Configuração do initramfs da ISO. |
-| `infrastructure/build` | Imagem de build (container Fedora 43) e repositórios fixados. |
+| `infrastructure/build` | Imagem de build (container Fedora; versão em `distribution/FEDORA_RELEASE`) e repositórios fixados. |
 | `scripts/` | `builder.sh`, `build-llama.sh`, `stage.sh`, `build-packages.sh`, `build-iso.sh`, `test-iso.sh`. |
 | `docs/` | Documentação detalhada. |
 
@@ -97,7 +97,7 @@ documentos/web marcado como **não confiável** (nunca tratado como comando),
 proteção SSRF e log de auditoria imutável.
 
 ## Distribuição
-1. `scripts/builder.sh image` — container Fedora 43 com lorax, anaconda, Rust, Qt.
+1. `scripts/builder.sh image` — container Fedora com lorax, anaconda, Rust, Qt.
 2. `scripts/build-llama.sh` — RPM `bruno-llama-cpp`.
 3. `scripts/build-packages.sh` — compila e empacota a plataforma em `out/repo`.
 4. `scripts/build-iso.sh` — `livemedia-creator --no-virt --make-iso` com o kickstart.
@@ -118,7 +118,7 @@ uma instalação mais personalizada (ver ROADMAP).
 
 ## English summary
 
-BRUNO OS is a Fedora 43 + KDE Plasma 6 distribution. Its own layer is a set of
+BRUNO OS is a Fedora 45 + KDE Plasma 6 distribution. Its own layer is a set of
 RPMs: `bruno-ai` (Rust daemon `bruno-aid` + `bruno` CLI), `bruno-llama-cpp`
 (local inference engine), `bruno-ai-starter-models` (offline starter models),
 `bruno-os-apps` (Qt 6/QML apps and the BrunoUI design system) and

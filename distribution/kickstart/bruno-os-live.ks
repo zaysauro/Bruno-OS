@@ -15,7 +15,7 @@ clearpart --all
 part / --size 15360 --fstype ext4
 services --enabled=NetworkManager,ModemManager,livesys,livesys-late --disabled=sshd
 network --bootproto=dhcp --device=link --activate
-rootpw --lock --iscrypted locked
+rootpw --lock
 shutdown
 
 url --url=https://dl.fedoraproject.org/pub/fedora/linux/releases/@FEDORA@/Everything/x86_64/os/

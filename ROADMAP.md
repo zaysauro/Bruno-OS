@@ -3,15 +3,17 @@
 Legenda: ✅ feito e testado · 🔄 em andamento · ⏳ planejado
 
 ## 0.1 Experimental — primeira imagem inicializável
-- ✅ Ambiente de build reprodutível (container Fedora 43, repositórios fixados)
+- ✅ Ambiente de build reprodutível (container Fedora, repositórios fixados)
 - ✅ BRUNO AI: daemon `bruno-aid` + CLI `bruno` (chat, memória, RAG, ferramentas com permissões, auditoria) — 52 testes
 - ✅ Motor local `bruno-llama-cpp` (CPU com dispatch + Vulkan) e modelos iniciais offline
 - ✅ Detecção de hardware e perfis LITE / STANDARD / ADVANCED
 - ✅ Apps QML: Boas-vindas, BRUNO AI, Calculadora; design system BrunoUI
 - ✅ Identidade visual: logo, ícones, wallpaper, BrunoDark, look-and-feel do Plasma, Plymouth
 - ✅ Pacotes RPM (`bruno-os`, `bruno-ai`, `bruno-ai-starter-models`, `bruno-os-apps`, `bruno-os-branding`, `bruno-llama-cpp`)
-- 🔄 ISO live (kickstart + livemedia-creator)
-- ⏳ Teste de boot em QEMU (BIOS e UEFI) e instalação em disco virtual
+- ✅ ISO live (kickstart + livemedia-creator) — construída e com boot validado em QEMU/UEFI (GRUB, Plymouth, Plasma, BRUNO AI)
+- 🔄 Base Fedora 45 (Fedora 43 chegou ao fim do suporte em 2026-12-02)
+- 🔄 Instalação em disco virtual (Anaconda, kickstart automatizado) e boot do sistema instalado
+- ⏳ Teste em hardware real / KVM (desempenho do desktop e da IA)
 - ⏳ CI verde no GitHub Actions
 - ⏳ Release com ISO + SHA256
 
