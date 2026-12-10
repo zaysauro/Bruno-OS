@@ -48,8 +48,9 @@ Instalação e teste em máquina virtual: [docs/installation.md](docs/installati
 
 * [ARCHITECTURE.md](ARCHITECTURE.md) — arquitetura e decisões
 * [SECURITY.md](SECURITY.md) — modelo de segurança da IA
+* [docs/design-system.md](docs/design-system.md) — cores, tipografia e componentes QML
 * [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
-* [docs/](docs/) — instalação, desenvolvimento, design system
+* [docs/](docs/) — instalação, ferramentas da IA, capturas de tela
 
 ---
 
