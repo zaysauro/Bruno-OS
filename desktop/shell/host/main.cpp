@@ -10,7 +10,9 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
+#include <QQuickWindow>
 #include <QRegularExpression>
+#include <QTimer>
 
 int main(int argc, char *argv[])
 {
@@ -42,10 +44,26 @@ int main(int argc, char *argv[])
     app.setFont(f);
 
     BrunoBridge bridge;
+    // Autostart entry: show the welcome screen only until the user opts out.
+    if (args.contains(QStringLiteral("--autostart")) && bridge.flag(QStringLiteral("welcome-done")))
+        return 0;
     QQmlApplicationEngine engine;
     engine.addImportPath(base + QStringLiteral("/qml"));
     engine.rootContext()->setContextProperty(QStringLiteral("Bruno"), &bridge);
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.load(QUrl::fromLocalFile(mainQml));
+
+    // Automated visual tests: BRUNO_SCREENSHOT=/path.png [BRUNO_SCREENSHOT_DELAY=ms]
+    const QString shot = qEnvironmentVariable("BRUNO_SCREENSHOT");
+    if (!shot.isEmpty() && !engine.rootObjects().isEmpty()) {
+        auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
+        const int delay = qEnvironmentVariableIntValue("BRUNO_SCREENSHOT_DELAY");
+        QTimer::singleShot(delay > 0 ? delay : 1500, &app, [window, shot] {
+            if (window && window->grabWindow().save(shot))
+                QCoreApplication::exit(0);
+            else
+                QCoreApplication::exit(3);
+        });
+    }
     return app.exec();
 }

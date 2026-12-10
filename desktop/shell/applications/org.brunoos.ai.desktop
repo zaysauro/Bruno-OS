@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=BRUNO AI
+Name[pt_BR]=BRUNO AI
+GenericName=AI Assistant
+GenericName[pt_BR]=Assistente de IA
+Comment=Chat with your local, private AI
+Comment[pt_BR]=Converse com sua IA local e privada
+Exec=bruno-app ai
+Icon=org.brunoos.ai
+Terminal=false
+Categories=Utility;Office;
+Keywords=ai;chat;assistant;ia;assistente;llm;
+StartupWMClass=bruno-ai

@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "BRUNO OS" }],
+        "Category": "",
+        "Description": "BRUNO OS — dark, futuristic and clean",
+        "Description[pt_BR]": "BRUNO OS — escuro, futurista e limpo",
+        "Id": "org.brunoos.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "BRUNO OS",
+        "Version": "0.1",
+        "Website": "https://github.com/zaysauro/bruno-os"
+    },
+    "X-Plasma-APIVersion": "2"
+}

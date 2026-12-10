@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=BRUNO Calculator
+Name[pt_BR]=Calculadora BRUNO
+GenericName=Calculator
+GenericName[pt_BR]=Calculadora
+Comment=Scientific calculator
+Comment[pt_BR]=Calculadora científica
+Exec=bruno-app calculator
+Icon=org.brunoos.calculator
+Terminal=false
+Categories=Utility;Calculator;
+Keywords=calc;calculator;calculadora;math;
+StartupWMClass=bruno-calculator

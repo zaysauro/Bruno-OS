@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "BRUNO OS" }],
+        "Id": "BrunoOS",
+        "License": "CC-BY-SA-4.0",
+        "Name": "BRUNO Aurora"
+    }
+}

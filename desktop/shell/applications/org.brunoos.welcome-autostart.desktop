@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BRUNO OS Welcome
+Exec=bruno-app welcome --autostart
+Icon=bruno-os
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

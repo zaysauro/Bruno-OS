@@ -94,7 +94,15 @@ bool BrunoBridge::refreshAi()
     return ok;
 }
 
-void BrunoBridge::request(const QString &method, const QString &path, const QVariant &body, const QJSValue &callback)
+QByteArray BrunoBridge::toJson(const QJSValue &body)
+{
+    QJSEngine *engine = qjsEngine(this);
+    if (!engine || body.isUndefined() || body.isNull())
+        return QByteArrayLiteral("{}");
+    return engine->globalObject().property(QStringLiteral("JSON")).property(QStringLiteral("stringify")).call({body}).toString().toUtf8();
+}
+
+void BrunoBridge::request(const QString &method, const QString &path, const QJSValue &body, const QJSValue &callback)
 {
     QJSEngine *engine = qjsEngine(this);
     if (!refreshAi()) {
@@ -105,7 +113,7 @@ void BrunoBridge::request(const QString &method, const QString &path, const QVar
     QNetworkRequest req(QUrl(m_endpoint + path));
     req.setRawHeader("Authorization", "Bearer " + m_token);
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
-    const QByteArray payload = body.isValid() && !body.isNull() ? QJsonDocument::fromVariant(body).toJson(QJsonDocument::Compact) : QByteArray("{}");
+    const QByteArray payload = toJson(body);
     QNetworkReply *reply = m_net.sendCustomRequest(req, method.toUtf8(), method == QStringLiteral("GET") ? QByteArray() : payload);
     connect(reply, &QNetworkReply::finished, this, [reply, callback, engine]() {
         reply->deleteLater();
@@ -115,7 +123,7 @@ void BrunoBridge::request(const QString &method, const QString &path, const QVar
     });
 }
 
-QObject *BrunoBridge::stream(const QString &path, const QVariant &body, const QJSValue &onEvent, const QJSValue &onDone)
+QObject *BrunoBridge::stream(const QString &path, const QJSValue &body, const QJSValue &onEvent, const QJSValue &onDone)
 {
     QJSEngine *engine = qjsEngine(this);
     if (!refreshAi()) {
@@ -127,7 +135,7 @@ QObject *BrunoBridge::stream(const QString &path, const QVariant &body, const QJ
     req.setRawHeader("Authorization", "Bearer " + m_token);
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     req.setTransferTimeout(0);
-    QNetworkReply *reply = m_net.post(req, QJsonDocument::fromVariant(body).toJson(QJsonDocument::Compact));
+    QNetworkReply *reply = m_net.post(req, toJson(body));
     auto buffer = std::make_shared<QByteArray>();
     connect(reply, &QIODevice::readyRead, this, [reply, buffer, onEvent, engine]() {
         buffer->append(reply->readAll());
@@ -180,9 +188,10 @@ void BrunoBridge::setFlag(const QString &name, bool value)
         return;
     QDir().mkpath(stateDir());
     QFile f(stateDir() + QLatin1Char('/') + name);
-    if (value)
-        f.open(QIODevice::WriteOnly);
-    else
+    if (value) {
+        if (!f.open(QIODevice::WriteOnly))
+            qWarning("cannot write %s", qPrintable(f.fileName()));
+    } else
         f.remove();
 }
 

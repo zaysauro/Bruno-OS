@@ -31,10 +31,14 @@ function tokenize(src) {
         if (/[0-9.,]/.test(c)) {
             var j = i;
             while (j < s.length && /[0-9.,]/.test(s[j])) j++;
-            var raw = s.slice(i, j);
+            var mant = s.slice(i, j);
+            // Scientific notation: 1,5e+18 / 2e3 (but "2e" alone is 2·e).
+            var m = /^e[+-]?[0-9]+/i.exec(s.slice(j));
+            if (m) j += m[0].length;
+            var raw = mant;
             // Thousands separators are not supported; exactly one decimal mark allowed.
             if ((raw.match(/[.,]/g) || []).length > 1) throw new Error("Número inválido: " + raw);
-            var n = parseFloat(raw.replace(",", "."));
+            var n = parseFloat(raw.replace(",", ".") + (m ? m[0] : ""));
             if (isNaN(n)) throw new Error("Número inválido: " + raw);
             tokens.push({ t: "num", v: n });
             i = j;

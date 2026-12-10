@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=BRUNO OS
+Description=BRUNO OS boot animation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/bruno
+ScriptFile=/usr/share/plymouth/themes/bruno/bruno.script

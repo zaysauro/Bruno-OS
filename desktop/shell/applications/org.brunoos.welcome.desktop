@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to BRUNO OS
+Name[pt_BR]=Boas-vindas ao BRUNO OS
+Comment=Set up BRUNO OS and its AI
+Comment[pt_BR]=Configure o BRUNO OS e sua IA
+Exec=bruno-app welcome
+Icon=bruno-os
+Terminal=false
+Categories=System;Settings;
+StartupWMClass=bruno-welcome

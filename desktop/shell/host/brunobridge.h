@@ -24,9 +24,9 @@ public:
     /// Re-reads the daemon endpoint and token from $XDG_RUNTIME_DIR/bruno-os.
     Q_INVOKABLE bool refreshAi();
     /// JSON request to BRUNO AI. callback(status:int, body:object|string)
-    Q_INVOKABLE void request(const QString &method, const QString &path, const QVariant &body, const QJSValue &callback);
+    Q_INVOKABLE void request(const QString &method, const QString &path, const QJSValue &body, const QJSValue &callback);
     /// Streaming NDJSON request. onEvent(object) per line, onDone(status:int, error:string).
-    Q_INVOKABLE QObject *stream(const QString &path, const QVariant &body, const QJSValue &onEvent, const QJSValue &onDone);
+    Q_INVOKABLE QObject *stream(const QString &path, const QJSValue &body, const QJSValue &onEvent, const QJSValue &onDone);
     /// Launches an installed application by desktop-file id (e.g. "org.kde.dolphin").
     Q_INVOKABLE bool launch(const QString &desktopId);
     /// Opens a URL or file with the default handler.
@@ -40,6 +40,7 @@ signals:
     void aiAvailableChanged();
 
 private:
+    QByteArray toJson(const QJSValue &body);
     QNetworkAccessManager m_net;
     QString m_endpoint;
     QByteArray m_token;
