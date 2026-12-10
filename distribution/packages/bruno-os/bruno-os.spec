@@ -162,8 +162,6 @@ cp -a %{stagedir}/. %{buildroot}/
 %{_datadir}/icons/hicolor/scalable/apps/anaconda.svg
 %{_datadir}/icons/hicolor/48x48/apps/anaconda.png
 %{_datadir}/icons/hicolor/*/apps/org.fedoraproject.AnacondaInstaller*.svg
-%{_datadir}/icons/breeze/apps/48/org.fedoraproject.AnacondaInstaller.svg
-%{_datadir}/icons/breeze-dark/apps/48/org.fedoraproject.AnacondaInstaller.svg
 %{_datadir}/pixmaps/system-logo-white.png
 %{_datadir}/pixmaps/fedora-logo.png
 %{_datadir}/pixmaps/fedora_logo_med.png

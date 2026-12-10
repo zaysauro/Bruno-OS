@@ -98,8 +98,6 @@ inst "$SYM" "$H/scalable/apps/anaconda.svg"
 inst "$SYM" "$H/scalable/apps/org.fedoraproject.AnacondaInstaller.svg"
 inst "$SYM" "$H/48x48/apps/org.fedoraproject.AnacondaInstaller.svg"
 inst "$SYM" "$H/symbolic/apps/org.fedoraproject.AnacondaInstaller-symbolic.svg"
-inst "$SYM" usr/share/icons/breeze/apps/48/org.fedoraproject.AnacondaInstaller.svg
-inst "$SYM" usr/share/icons/breeze-dark/apps/48/org.fedoraproject.AnacondaInstaller.svg
 rsvg-convert -w 48 -h 48 "$SYM" -o "$STAGE/$H/48x48/apps/anaconda.png"
 mkdir -p "$STAGE/etc" "$STAGE/usr/share/plymouth/themes/spinner"
 rsvg-convert -w 16 -h 16 "$SYM" -o "$STAGE/etc/favicon.png"
