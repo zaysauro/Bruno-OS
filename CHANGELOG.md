@@ -33,6 +33,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - "Informações do sistema" mostra "BRUNO OS 45" (usa `VERSION_ID`, mantido em 45 por
   compatibilidade); correção prevista com `UseOSReleaseVersion`.
 - Na sessão live a tela bloqueia após alguns minutos parada (Enter desbloqueia, sem senha).
+- Na ISO 0.1 já gerada, o Chromium abre `fedoraproject.org/start`; corrigido no código
+  (`brand-chromium` reescreve `/etc/chromium/master_preferences`), entra na próxima ISO.
 - As opções "Fedora" continuam listadas em Tema global e Papel de parede (pacotes exigidos
   pelo Plasma); o padrão é o BRUNO.
 - `liveinst` ignora `--kickstart`; instalação automatizada usa `anaconda --text`

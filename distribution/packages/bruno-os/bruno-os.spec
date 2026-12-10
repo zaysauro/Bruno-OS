@@ -100,6 +100,10 @@ cp -a %{stagedir}/. %{buildroot}/
 %post -n bruno-os-branding
 %{_libexecdir}/bruno-os/brand-os-release || :
 %{_libexecdir}/bruno-os/brand-sddm || :
+%{_libexecdir}/bruno-os/brand-chromium || :
+
+%triggerin -n bruno-os-branding -- chromium
+%{_libexecdir}/bruno-os/brand-chromium || :
 
 %triggerin -n bruno-os-branding -- fedora-release-common
 %{_libexecdir}/bruno-os/brand-os-release || :
@@ -147,6 +151,7 @@ cp -a %{stagedir}/. %{buildroot}/
 %dir %{_libexecdir}/bruno-os
 %{_libexecdir}/bruno-os/brand-os-release
 %{_libexecdir}/bruno-os/brand-sddm
+%{_libexecdir}/bruno-os/brand-chromium
 %{_prefix}/lib/bruno-release
 %dir %{_sysconfdir}/plasmalogin.conf.d
 %config(noreplace) %{_sysconfdir}/plasmalogin.conf.d/10-bruno-os.conf
@@ -184,3 +189,4 @@ cp -a %{stagedir}/. %{buildroot}/
 * Thu Dec 10 2026 BRUNO OS contributors <bruno-os@users.noreply.github.com> - 0.1.0-1
 - BRUNO OS 0.1 Experimental
 - bruno-os-logos replaces fedora-logos; BRUNO login screen on Plasma Login Manager
+- Chromium opens the new tab page instead of the Fedora start page

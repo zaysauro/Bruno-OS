@@ -124,6 +124,7 @@ inst distribution/packages/bruno-os/brand-os-release.sh usr/libexec/bruno-os/bra
 inst distribution/anaconda/bruno-os.conf etc/anaconda/profile.d/bruno-os.conf
 inst distribution/plasmalogin/10-bruno-os.conf etc/plasmalogin.conf.d/10-bruno-os.conf
 inst distribution/packages/bruno-os/brand-sddm.sh usr/libexec/bruno-os/brand-sddm 0755
+inst distribution/packages/bruno-os/brand-chromium.sh usr/libexec/bruno-os/brand-chromium 0755
 if [ -f .cache/flathub.flatpakrepo ]; then
   inst .cache/flathub.flatpakrepo usr/share/bruno-os/flathub.flatpakrepo
 fi
