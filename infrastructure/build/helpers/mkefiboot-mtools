@@ -1,0 +1,39 @@
+#!/usr/bin/python3
+"""Drop-in for lorax's `mkefiboot` on build hosts without a vfat kernel driver.
+
+Builds the same FAT image (contents of BOOTDIR placed at /EFI/BOOT) with
+mkfs.fat + mtools instead of loop-mounting it. Only the plain EFI image is
+supported (no --apple/--diskname), which is all livemedia-creator uses.
+"""
+import argparse
+import os
+import subprocess
+import sys
+
+p = argparse.ArgumentParser()
+p.add_argument("--label", "-l", default="ANACONDA")
+p.add_argument("--debug", action="store_true")
+p.add_argument("bootdir")
+p.add_argument("outfile")
+args, unknown = p.parse_known_args()
+if unknown:
+    sys.exit(f"mkefiboot-mtools: unsupported options {unknown}")
+
+total = 0
+for root, dirs, files in os.walk(args.bootdir):
+    total += 4096 * (len(dirs) + 1)
+    for f in files:
+        total += (os.path.getsize(os.path.join(root, f)) // 4096 + 1) * 4096
+size_kib = max(4096, int(total * 1.15) // 1024 + 1024)
+
+if os.path.exists(args.outfile):
+    os.unlink(args.outfile)
+run = lambda *c: subprocess.run(c, check=True)
+run("mkfs.fat", "-C", "-n", args.label[:11], args.outfile, str(size_kib))
+env = dict(os.environ, MTOOLS_SKIP_CHECK="1")
+subprocess.run(["mmd", "-i", args.outfile, "::EFI", "::EFI/BOOT"], check=True, env=env)
+entries = [os.path.join(args.bootdir, e) for e in sorted(os.listdir(args.bootdir))]
+if entries:
+    subprocess.run(["mcopy", "-s", "-p", "-Q", "-i", args.outfile, *entries, "::EFI/BOOT/"],
+                   check=True, env=env)
+print(f"mkefiboot-mtools: {args.outfile} ({size_kib} KiB)")

@@ -13,6 +13,6 @@ RUN --mount=type=secret,id=extra_ca,required=false \
         cargo rust rustfmt clippy gcc gcc-c++ cmake ninja-build \
         qt6-qtbase-devel qt6-qtdeclarative-devel \
         sqlite-devel openssl-devel \
-        librsvg2-tools ImageMagick ShellCheck xorriso squashfs-tools git-core \
+        librsvg2-tools ImageMagick ShellCheck xorriso mtools dosfstools squashfs-tools git-core \
     && dnf clean all && rm -f /etc/pki/ca-trust/source/anchors/extra.crt && update-ca-trust
 WORKDIR /src

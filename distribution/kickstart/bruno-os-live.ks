@@ -19,7 +19,7 @@ rootpw --lock --iscrypted locked
 shutdown
 
 url --url=https://dl.fedoraproject.org/pub/fedora/linux/releases/43/Everything/x86_64/os/
-repo --name=updates --baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/43/Everything/x86_64/
+repo --name=fedora-updates --baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/43/Everything/x86_64/
 repo --name=bruno --baseurl=@BRUNO_REPO@ --cost=10
 
 %packages

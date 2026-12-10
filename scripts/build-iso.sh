@@ -23,10 +23,17 @@ if [ ! -e /proc/modules ]; then
   echo "note: /proc/modules missing, blivet lsmod patched in builder"
 fi
 
+#    Same for hosts without a vfat driver: build the EFI image with mtools.
+if ! grep -qw vfat /proc/filesystems && ! modprobe -q vfat 2>/dev/null; then
+  command -v mcopy >/dev/null || dnf -y -q install mtools
+  install -m 0755 infrastructure/build/helpers/mkefiboot-mtools /usr/sbin/mkefiboot
+  echo "note: no vfat in kernel, using mtools-based mkefiboot in builder"
+fi
+
 # 1. Kickstart: local repo, optional proxy, flatten and validate.
 sed "s|@BRUNO_REPO@|file://$OUT/repo|" distribution/kickstart/bruno-os-live.ks > "$KS_DIR/bruno-os-live.ks"
 if [ -n "${https_proxy:-}" ]; then
-  sed -i -E "s|^(url --url=https?://[^ ]+)|\1 --proxy=$https_proxy|; s|^(repo --name=updates .*)$|\1 --proxy=$https_proxy|" "$KS_DIR/bruno-os-live.ks"
+  sed -i -E "s|^(url --url=https?://[^ ]+)|\1 --proxy=$https_proxy|; s|^(repo --name=fedora-updates .*)$|\1 --proxy=$https_proxy|" "$KS_DIR/bruno-os-live.ks"
 fi
 ksflatten -c "$KS_DIR/bruno-os-live.ks" -o "$KS_DIR/bruno-os-live.flat.ks"
 ksvalidator -v F43 "$KS_DIR/bruno-os-live.flat.ks"
