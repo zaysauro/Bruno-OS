@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, build, tests)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo build --workspace --release
+      - run: cargo test --workspace
+
+  scripts:
+    name: Scripts and JS tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          shellcheck scripts/*.sh branding/themes/plasma-env/*.sh \
+            distribution/packages/bruno-os/*.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Calculator tests
+        run: node applications/calculator/tests/calc.test.js
+
+  distribution:
+    name: Distribution files (Fedora 43)
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:43
+    steps:
+      - run: dnf -y install --setopt=install_weak_deps=False pykickstart rpmlint rpm-build git cmake gcc-c++ qt6-qtbase-devel qt6-qtdeclarative-devel libxml2 python3 desktop-file-utils
+      - uses: actions/checkout@v4
+      - name: Validate kickstart
+        run: |
+          sed 's|@BRUNO_REPO@|file:///tmp/repo|' distribution/kickstart/bruno-os-live.ks > /tmp/bruno.ks
+          ksvalidator -v F43 /tmp/bruno.ks
+      - name: Parse RPM specs
+        run: |
+          for spec in distribution/packages/*/*.spec; do
+            rpmspec -P "$spec" > /dev/null
+            rpmlint "$spec" || true
+          done
+      - name: Validate desktop entries
+        run: desktop-file-validate desktop/shell/applications/*.desktop
+      - name: Validate SVG and JSON assets
+        run: |
+          for f in $(git ls-files '*.svg'); do xmllint --noout "$f"; done
+          for f in $(git ls-files '*.json'); do python3 -m json.tool "$f" > /dev/null; done
+      - name: Build QML host
+        run: |
+          cmake -S desktop/shell/host -B /tmp/host-build
+          cmake --build /tmp/host-build -j"$(nproc)"

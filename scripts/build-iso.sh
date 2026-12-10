@@ -8,9 +8,20 @@ ISO_NAME="bruno-os-${VERSION}-x86_64.iso"
 OUT=/src/out
 KS_DIR=$OUT/ks
 mkdir -p "$KS_DIR" "$OUT/logs"
+# Keep anaconda/lorax logs (they live in the container's /tmp).
+trap 'cp -f /tmp/*.log "$OUT/logs/" 2>/dev/null || :' EXIT
 rm -rf "$OUT/iso" "$OUT/tmp" && mkdir -p "$OUT/tmp"
 
 test -f "$OUT/repo/repodata/repomd.xml" || { echo "run scripts/build-packages.sh first" >&2; exit 1; }
+
+# 0. Build hosts whose kernel has no loadable-module support (some VMs/containers)
+#    lack /proc/modules, which makes blivet (anaconda storage) crash. Patch the
+#    builder container only; nothing of this reaches the image.
+if [ ! -e /proc/modules ]; then
+  blivet_util=$(python3 -c 'import blivet.util as u; print(u.__file__)')
+  sed -i 's|    with open("/proc/modules") as f:|    if not os.path.exists("/proc/modules"):\n        return []\n    with open("/proc/modules") as f:|' "$blivet_util"
+  echo "note: /proc/modules missing, blivet lsmod patched in builder"
+fi
 
 # 1. Kickstart: local repo, optional proxy, flatten and validate.
 sed "s|@BRUNO_REPO@|file://$OUT/repo|" distribution/kickstart/bruno-os-live.ks > "$KS_DIR/bruno-os-live.ks"

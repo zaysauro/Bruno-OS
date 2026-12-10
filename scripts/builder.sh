@@ -21,6 +21,7 @@ fi
 mkdir -p "$ROOT/.cache/cargo"
 common_args+=(-v "$ROOT/.cache/cargo:/root/.cargo/registry")
 
+# shellcheck disable=SC2016  # expanded inside the container
 prelude='if [ -n "${BRUNO_EXTRA_CA_MOUNTED:-}" ]; then update-ca-trust; fi; if [ -n "${https_proxy:-}" ] && ! grep -q "^proxy=" /etc/dnf/dnf.conf; then echo "proxy=$https_proxy" >> /etc/dnf/dnf.conf; fi;'
 
 case "${1:-}" in
