@@ -76,8 +76,55 @@ rsvg-convert -w 320 branding/logo/bruno-symbol.svg -o "$STAGE/$P/logo.png"
 magick -size 8x4 xc:'#1A2550' "$STAGE/$P/track.png"
 magick -size 8x4 gradient:'#38D5FF'-'#8B5CF6' -rotate 90 "$STAGE/$P/fill.png"
 
+echo "==> System logos (bruno-os-logos: replaces fedora-logos, provides system-logos)"
+# Same file names as fedora-logos, so Anaconda, Plasma, kinfocenter and the
+# login screen show BRUNO OS artwork without patching those packages.
+SYM=branding/logo/bruno-symbol.svg
+WM=branding/logo/bruno-wordmark.svg
+wm() { # wordmark centred on a transparent canvas: wm WIDTH HEIGHT OUT
+  rsvg-convert -w "$1" "$WM" | magick - -background none -gravity center -extent "$1x$2" "$STAGE/$3"
+}
+H=usr/share/icons/hicolor
+for s in 16 22 24 32 36 48 96 256; do
+  mkdir -p "$STAGE/$H/${s}x${s}/places" "$STAGE/$H/${s}x${s}/apps"
+  rsvg-convert -w $s -h $s "$SYM" -o "$STAGE/$H/${s}x${s}/places/start-here-kde-fedora.png"
+  cp "$STAGE/$H/${s}x${s}/places/start-here-kde-fedora.png" "$STAGE/$H/${s}x${s}/places/start-here.png"
+  cp "$STAGE/$H/${s}x${s}/places/start-here-kde-fedora.png" "$STAGE/$H/${s}x${s}/apps/fedora-logo-icon.png"
+done
+inst "$SYM" "$H/scalable/places/start-here.svg"
+inst "$SYM" "$H/scalable/apps/start-here.svg"
+inst "$SYM" "$H/scalable/apps/fedora-logo-icon.svg"
+inst "$SYM" "$H/scalable/apps/anaconda.svg"
+inst "$SYM" "$H/scalable/apps/org.fedoraproject.AnacondaInstaller.svg"
+inst "$SYM" "$H/48x48/apps/org.fedoraproject.AnacondaInstaller.svg"
+inst "$SYM" "$H/symbolic/apps/org.fedoraproject.AnacondaInstaller-symbolic.svg"
+inst "$SYM" usr/share/icons/breeze/apps/48/org.fedoraproject.AnacondaInstaller.svg
+inst "$SYM" usr/share/icons/breeze-dark/apps/48/org.fedoraproject.AnacondaInstaller.svg
+rsvg-convert -w 48 -h 48 "$SYM" -o "$STAGE/$H/48x48/apps/anaconda.png"
+mkdir -p "$STAGE/etc" "$STAGE/usr/share/plymouth/themes/spinner"
+rsvg-convert -w 16 -h 16 "$SYM" -o "$STAGE/etc/favicon.png"
+wm 400 115 usr/share/pixmaps/system-logo-white.png
+wm 400 115 usr/share/pixmaps/fedora-logo.png
+wm 280 80 usr/share/pixmaps/fedora_logo_med.png
+wm 280 80 usr/share/pixmaps/fedora_whitelogo_med.png
+wm 280 80 usr/share/pixmaps/fedora-gdm-logo.png
+wm 140 40 usr/share/pixmaps/fedora-logo-small.png
+wm 400 115 usr/share/pixmaps/fedora-logo-sprite.png
+inst "$WM" usr/share/pixmaps/fedora_whitelogo.svg
+inst "$WM" usr/share/pixmaps/fedora-logo-sprite.svg
+wm 200 58 usr/share/plymouth/themes/spinner/watermark.png
+A=usr/share/anaconda/pixmaps
+mkdir -p "$STAGE/$A"
+magick -size 406x767 gradient:'#111A3A'-'#060B1A' "$STAGE/$A/sidebar-bg.png"
+wm 150 69 "$A/sidebar-logo.png"
+magick -size 132x1040 gradient:'#111A3A'-'#2B2366' -rotate -90 "$STAGE/$A/topbar-bg.png"
+wm 119 36 "$A/anaconda_header.png"
+inst distribution/anaconda/bruno-os.css "$A/bruno-os.css"
+inst distribution/packages/bruno-os/bruno-release usr/lib/bruno-release
+
 inst distribution/packages/bruno-os/brand-os-release.sh usr/libexec/bruno-os/brand-os-release 0755
 inst distribution/anaconda/bruno-os.conf etc/anaconda/profile.d/bruno-os.conf
+inst distribution/plasmalogin/10-bruno-os.conf etc/plasmalogin.conf.d/10-bruno-os.conf
 inst distribution/packages/bruno-os/brand-sddm.sh usr/libexec/bruno-os/brand-sddm 0755
 if [ -f .cache/flathub.flatpakrepo ]; then
   inst .cache/flathub.flatpakrepo usr/share/bruno-os/flathub.flatpakrepo

@@ -40,6 +40,7 @@ bruno-ai
 bruno-ai-starter-models
 bruno-os-apps
 bruno-os-branding
+bruno-os-logos
 bruno-llama-cpp
 plymouth-plugin-script
 rsms-inter-fonts
@@ -73,6 +74,9 @@ flatpak
 -kde-l10n*
 -plasma-welcome-fedora
 -plasma-welcome
+# Fedora artwork: replaced by bruno-os-logos (provides system-logos).
+-fedora-logos
+-generic-logos
 -initial-setup
 -initial-setup-gui
 %end

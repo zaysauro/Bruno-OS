@@ -63,11 +63,25 @@ screen, the BRUNO AI chat window and the BRUNO Calculator.
 Summary:        BRUNO OS visual identity
 Requires:       plymouth-plugin-script
 Requires:       rsms-inter-fonts
+Requires:       bruno-os-logos = %{version}-%{release}
 
 %description -n bruno-os-branding
 Logo, icons, wallpapers, the BrunoDark color scheme, the Plasma
 look-and-feel (dock layout and splash), the Plymouth boot animation and
 the BRUNO OS identity in os-release.
+
+%package -n bruno-os-logos
+Summary:        BRUNO OS logos for the system (replaces fedora-logos)
+BuildArch:      noarch
+Provides:       system-logos = %{version}-%{release}
+Conflicts:      fedora-logos
+Conflicts:      generic-logos
+
+%description -n bruno-os-logos
+BRUNO OS artwork installed under the file names other packages expect from
+the system logos package: start menu and installer icons, the logo shown in
+System Information, the installer sidebar and header, and the boot
+watermark.
 
 %prep
 test -x %{stagedir}/usr/bin/bruno-aid || { echo "run scripts/stage.sh first"; exit 1; }
@@ -133,7 +147,42 @@ cp -a %{stagedir}/. %{buildroot}/
 %dir %{_libexecdir}/bruno-os
 %{_libexecdir}/bruno-os/brand-os-release
 %{_libexecdir}/bruno-os/brand-sddm
+%{_prefix}/lib/bruno-release
+%dir %{_sysconfdir}/plasmalogin.conf.d
+%config(noreplace) %{_sysconfdir}/plasmalogin.conf.d/10-bruno-os.conf
+
+%files -n bruno-os-logos
+%config(noreplace) %{_sysconfdir}/favicon.png
+%{_datadir}/icons/hicolor/*/places/start-here-kde-fedora.png
+%{_datadir}/icons/hicolor/*/places/start-here.png
+%{_datadir}/icons/hicolor/*/apps/fedora-logo-icon.png
+%{_datadir}/icons/hicolor/scalable/places/start-here.svg
+%{_datadir}/icons/hicolor/scalable/apps/start-here.svg
+%{_datadir}/icons/hicolor/scalable/apps/fedora-logo-icon.svg
+%{_datadir}/icons/hicolor/scalable/apps/anaconda.svg
+%{_datadir}/icons/hicolor/48x48/apps/anaconda.png
+%{_datadir}/icons/hicolor/*/apps/org.fedoraproject.AnacondaInstaller*.svg
+%{_datadir}/icons/breeze/apps/48/org.fedoraproject.AnacondaInstaller.svg
+%{_datadir}/icons/breeze-dark/apps/48/org.fedoraproject.AnacondaInstaller.svg
+%{_datadir}/pixmaps/system-logo-white.png
+%{_datadir}/pixmaps/fedora-logo.png
+%{_datadir}/pixmaps/fedora_logo_med.png
+%{_datadir}/pixmaps/fedora_whitelogo_med.png
+%{_datadir}/pixmaps/fedora_whitelogo.svg
+%{_datadir}/pixmaps/fedora-gdm-logo.png
+%{_datadir}/pixmaps/fedora-logo-small.png
+%{_datadir}/pixmaps/fedora-logo-sprite.png
+%{_datadir}/pixmaps/fedora-logo-sprite.svg
+%{_datadir}/plymouth/themes/spinner/watermark.png
+%dir %{_datadir}/anaconda
+%dir %{_datadir}/anaconda/pixmaps
+%{_datadir}/anaconda/pixmaps/sidebar-bg.png
+%{_datadir}/anaconda/pixmaps/sidebar-logo.png
+%{_datadir}/anaconda/pixmaps/topbar-bg.png
+%{_datadir}/anaconda/pixmaps/anaconda_header.png
+%{_datadir}/anaconda/pixmaps/bruno-os.css
 
 %changelog
 * Thu Dec 10 2026 BRUNO OS contributors <bruno-os@users.noreply.github.com> - 0.1.0-1
 - BRUNO OS 0.1 Experimental
+- bruno-os-logos replaces fedora-logos; BRUNO login screen on Plasma Login Manager

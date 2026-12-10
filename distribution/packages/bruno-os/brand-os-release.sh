@@ -22,3 +22,10 @@ sed -i \
 grep -q '^VARIANT=' "$f" || echo 'VARIANT="Experimental"' >> "$f"
 grep -q '^VARIANT_ID=' "$f" || echo 'VARIANT_ID=bruno' >> "$f"
 grep -q '^BRUNO_OS_VERSION=' "$f" && sed -i "s/^BRUNO_OS_VERSION=.*/BRUNO_OS_VERSION=$VERSION/" "$f" || echo "BRUNO_OS_VERSION=$VERSION" >> "$f"
+
+# /etc/system-release names the product in Anaconda and GRUB
+# (GRUB_DISTRIBUTOR). Point it at the BRUNO OS release file; /etc/fedora-release
+# and /etc/redhat-release stay as shipped for compatibility.
+if [ -f /usr/lib/bruno-release ]; then
+  ln -sfn ../usr/lib/bruno-release /etc/system-release
+fi
