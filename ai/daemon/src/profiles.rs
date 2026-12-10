@@ -24,6 +24,9 @@ pub struct ModelInfo {
     pub purpose: String,
     #[serde(default)]
     pub gguf_url: String,
+    /// SHA-256 of the GGUF at `gguf_url`, checked after download.
+    #[serde(default)]
+    pub sha256: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -139,6 +142,15 @@ mod tests {
                 "embed model {} missing",
                 p.embed
             );
+        }
+        for m in &c.models {
+            if !m.gguf_url.is_empty() {
+                assert!(
+                    m.sha256.len() == 64 && m.sha256.chars().all(|ch| ch.is_ascii_hexdigit()),
+                    "model {} has a download URL but no valid sha256",
+                    m.id
+                );
+            }
         }
     }
 

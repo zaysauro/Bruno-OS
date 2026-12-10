@@ -86,6 +86,11 @@ impl State {
                         .iter()
                         .map(|m| (m.id.clone(), m.gguf_url.clone()))
                         .collect(),
+                    sha256: catalog
+                        .models
+                        .iter()
+                        .map(|m| (m.id.clone(), m.sha256.clone()))
+                        .collect(),
                 })))
             }
         };

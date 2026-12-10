@@ -1,5 +1,7 @@
 # BRUNO AI model catalog. Models are downloaded on demand, never shipped in the ISO.
-# Sizes are approximate download sizes (Q4_K_M quantization).
+# size_mib and sha256 are those of the GGUF at gguf_url (Q4_K_M), as reported by
+# huggingface.co (x-linked-size / x-linked-etag) on 2026-12-10. The daemon checks
+# sha256 after every download.
 
 [[profile]]
 id = "lite"
@@ -28,33 +30,38 @@ embed = "nomic-embed-text"
 
 [[model]]
 id = "qwen2.5:0.5b"
-size_mib = 398
+size_mib = 469
 purpose = "chat"
 gguf_url = "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+sha256 = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
 
 [[model]]
 id = "qwen2.5:1.5b"
-size_mib = 986
+size_mib = 1066
 purpose = "chat"
 gguf_url = "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+sha256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
 
 [[model]]
 id = "llama3.2:3b"
-size_mib = 2019
+size_mib = 1926
 purpose = "chat"
 gguf_url = "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf"
+sha256 = "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff"
 
 [[model]]
 id = "qwen2.5:7b"
-size_mib = 4683
+size_mib = 4466
 purpose = "chat"
 gguf_url = "https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+sha256 = "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423"
 
 [[model]]
 id = "qwen2.5:14b"
-size_mib = 8988
+size_mib = 8572
 purpose = "chat"
 gguf_url = "https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/resolve/main/Qwen2.5-14B-Instruct-Q4_K_M.gguf"
+sha256 = "e47ad95dad6ff848b431053b375adb5d39321290ea2c638682577dafca87c008"
 
 [[model]]
 id = "all-minilm"
@@ -64,6 +71,7 @@ gguf_url = ""
 
 [[model]]
 id = "nomic-embed-text"
-size_mib = 84
+size_mib = 80
 purpose = "embed"
 gguf_url = "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q4_K_M.gguf"
+sha256 = "d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac"

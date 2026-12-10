@@ -24,6 +24,8 @@ pub struct ManagedConfig {
     pub idle: Duration,
     /// Catalog id → download URL.
     pub urls: Vec<(String, String)>,
+    /// Catalog id → expected SHA-256 (lowercase hex). Empty = not verified.
+    pub sha256: Vec<(String, String)>,
 }
 
 struct Server {
@@ -75,6 +77,23 @@ fn is_gguf(p: &Path) -> bool {
 }
 
 /// Checks the GGUF magic number.
+/// SHA-256 of a file as lowercase hex (streamed; works for multi-GB models).
+pub fn sha256_file(p: &Path) -> std::io::Result<String> {
+    use sha2::{Digest, Sha256};
+    use std::io::Read;
+    let mut f = std::fs::File::open(p)?;
+    let mut h = Sha256::new();
+    let mut buf = vec![0u8; 1 << 20];
+    loop {
+        let n = f.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        h.update(&buf[..n]);
+    }
+    Ok(h.finalize().iter().map(|b| format!("{b:02x}")).collect())
+}
+
 pub fn has_gguf_magic(p: &Path) -> bool {
     use std::io::Read;
     let mut b = [0u8; 4];
@@ -394,6 +413,33 @@ impl LlamaManaged {
                 "downloaded file is not a GGUF model".into(),
             ));
         }
+        let expected = self
+            .cfg
+            .sha256
+            .iter()
+            .find(|(id, _)| id == model)
+            .map(|(_, h)| h.to_ascii_lowercase())
+            .filter(|h| !h.is_empty());
+        if let Some(expected) = expected {
+            let _ = progress
+                .send(PullProgress {
+                    status: format!("verificando {model}"),
+                    completed: done,
+                    total,
+                })
+                .await;
+            let path = part.clone();
+            let got = tokio::task::spawn_blocking(move || sha256_file(&path))
+                .await
+                .map_err(|e| ProviderError::Engine(e.to_string()))?
+                .map_err(|e| ProviderError::Engine(e.to_string()))?;
+            if got != expected {
+                let _ = tokio::fs::remove_file(&part).await;
+                return Err(ProviderError::Engine(format!(
+                    "checksum mismatch for {model} (expected {expected}, got {got}); the file was removed, run the command again"
+                )));
+            }
+        }
         tokio::fs::rename(&part, &dest)
             .await
             .map_err(|e| ProviderError::Engine(e.to_string()))?;
@@ -456,6 +502,7 @@ mod tests {
             gpu_layers: 0,
             idle: Duration::from_secs(60),
             urls: vec![("qwen2.5:1.5b".into(), "https://example.org/q.gguf".into())],
+            sha256: vec![],
         }
     }
 
@@ -520,5 +567,76 @@ mod tests {
         ));
         let (ptx, _prx) = mpsc::channel(1);
         assert!(m.pull("not-in-catalog", &ptx).await.is_err());
+    }
+
+    #[test]
+    fn sha256_of_known_content() {
+        let dir = tempfile::tempdir().unwrap();
+        let f = dir.path().join("abc");
+        std::fs::write(&f, b"abc").unwrap();
+        assert_eq!(
+            sha256_file(&f).unwrap(),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+    }
+
+    /// Serves `body` once per connection on a loopback port; returns the URL.
+    async fn serve_once(body: Vec<u8>) -> String {
+        let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = l.local_addr().unwrap();
+        tokio::spawn(async move {
+            use tokio::io::AsyncReadExt;
+            while let Ok((mut s, _)) = l.accept().await {
+                let mut buf = [0u8; 4096];
+                let _ = s.read(&mut buf).await;
+                let head = format!(
+                    "HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                    body.len()
+                );
+                let _ = s.write_all(head.as_bytes()).await;
+                let _ = s.write_all(&body).await;
+            }
+        });
+        format!("http://{addr}/m.gguf")
+    }
+
+    async fn pull_with_hash(expected: &str) -> (Result<()>, PathBuf) {
+        let dir = tempfile::tempdir().unwrap().keep();
+        let mut body = b"GGUF".to_vec();
+        body.extend_from_slice(&[0u8; 1024]);
+        let url = serve_once(body).await;
+        let mut c = cfg(&dir);
+        c.urls = vec![("tiny".into(), url)];
+        c.sha256 = vec![("tiny".into(), expected.into())];
+        let m = LlamaManaged {
+            http: reqwest::Client::builder().no_proxy().build().unwrap(),
+            ..LlamaManaged::new(c)
+        };
+        let (tx, mut rx) = mpsc::channel(64);
+        tokio::spawn(async move { while rx.recv().await.is_some() {} });
+        let r = m.pull("tiny", &tx).await;
+        (r, dir.join("models"))
+    }
+
+    #[tokio::test]
+    async fn pull_verifies_checksum() {
+        let mut body = b"GGUF".to_vec();
+        body.extend_from_slice(&[0u8; 1024]);
+        let good = {
+            use sha2::{Digest, Sha256};
+            Sha256::digest(&body)
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>()
+        };
+        let (ok, models) = pull_with_hash(&good.to_uppercase()).await;
+        assert!(ok.is_ok(), "{ok:?}");
+        assert!(models.join("tiny.gguf").is_file());
+
+        let (bad, models) = pull_with_hash(&"0".repeat(64)).await;
+        let err = bad.unwrap_err().to_string();
+        assert!(err.contains("checksum mismatch"), "{err}");
+        assert!(!models.join("tiny.gguf").exists());
+        assert!(!models.join("tiny.gguf.part").exists());
     }
 }

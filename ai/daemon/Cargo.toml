@@ -30,6 +30,7 @@ chrono.workspace = true
 clap.workspace = true
 bruno-core.workspace = true
 libc = "0.2"
+sha2 = "0.10"
 url = "2"
 zip = { version = "2", default-features = false, features = ["deflate"] }
 
