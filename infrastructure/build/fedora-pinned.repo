@@ -13,3 +13,19 @@ enabled=1
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-$releasever-$basearch
 metadata_expire=6h
+
+[bruno-fedora-source]
+name=Fedora $releasever - Source (pinned)
+baseurl=https://dl.fedoraproject.org/pub/fedora/linux/releases/$releasever/Everything/source/tree/
+enabled=0
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-$releasever-$basearch
+metadata_expire=7d
+
+[bruno-fedora-updates-source]
+name=Fedora $releasever - Updates Source (pinned)
+baseurl=https://dl.fedoraproject.org/pub/fedora/linux/updates/$releasever/Everything/source/tree/
+enabled=0
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-$releasever-$basearch
+metadata_expire=6h
