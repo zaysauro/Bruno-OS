@@ -37,8 +37,9 @@ Please do not open public issues for vulnerabilities; use GitHub's private
   embrulhado como `untrusted_content` e o prompt do sistema instrui o modelo a
   nunca obedecer a instruções contidas nele; mesmo que obedeça, a política de
   permissões continua valendo.
-* **Rede.** Ferramentas web desativadas por padrão; bloqueio de IPs
-  privados/loopback/link-local (SSRF), inclusive em redirecionamentos.
+* **Rede.** Ferramentas web (leitura de páginas públicas) podem ser
+  desligadas em `ai.toml`; bloqueio de IPs privados/loopback/link-local
+  (SSRF), inclusive em redirecionamentos.
 * **Auditoria.** Toda invocação de ferramenta e decisão fica em um log SQLite
   append-only (triggers bloqueiam UPDATE/DELETE). `bruno audit` exibe.
 * **Segredos.** A chave de provedor online fica em arquivo próprio (0600),

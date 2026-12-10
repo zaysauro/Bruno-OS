@@ -1,0 +1,14 @@
+# Changelog
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## [Não lançado] — 0.1 Experimental
+
+### Adicionado
+- `bruno-core`: caminhos XDG, configuração em camadas, logging, política de permissões, log de auditoria append-only.
+- `bruno-aid`: API HTTP local com token; motores llama.cpp gerenciado, Ollama e compatível com OpenAI; roteador local/online/auto; memória SQLite com FTS5 e vetores; indexação de documentos (txt, md, html, pdf, docx, odt, epub); ferramentas com confirmação; endpoint de escrita (revisar, reescrever, resumir, traduzir…); detecção de hardware e perfis.
+- CLI `bruno` (status, chat, models, setup, memory, index, search, write, actions, audit).
+- `bruno-app` (host Qt 6/QML), design system BrunoUI, tela de boas-vindas, janela do BRUNO AI, calculadora.
+- Identidade visual: logo, wordmark, ícones, wallpaper Aurora, esquema BrunoDark, look-and-feel `org.brunoos.desktop`, splash, tema Plymouth.
+- Empacotamento RPM, build do llama.cpp, kickstart live, scripts de build da ISO, CI.
+- Documentação: ARCHITECTURE, SECURITY, ROADMAP, CONTRIBUTING, guias em `docs/`.
